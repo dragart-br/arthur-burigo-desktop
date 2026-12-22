@@ -210,7 +210,7 @@ a:hover>.icone>svg{transform:translateY(-3px)}
 .vibe-projeto{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);margin:0 clamp(18px,3vw,44px) 34px;border:2px solid var(--borda);background:#050b06}
 .vibe-tela{position:relative;min-height:400px;border-right:2px solid var(--borda);overflow:hidden;background:radial-gradient(#12300f,#050b06 70%)}
 .vibe-tela canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:grab;touch-action:pan-y}
-.vibe-tela .botao{position:absolute;left:14px;bottom:14px}.vibe-tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;background:#050b06}.vibe-tela iframe.viva{opacity:1}
+.vibe-tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;background:#050b06}.vibe-tela iframe.viva{opacity:1}
 .vibe-aviso{position:absolute;left:14px;right:14px;bottom:14px;padding:9px 12px;background:#050b06;border:2px solid var(--borda);font-size:14px}
 .vibe-texto{padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}.vibe-texto h3{font-size:clamp(28px,2.8vw,42px)}.vibe-texto p{color:#d9f7b4}.vibe-texto .vibe-etiquetas{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:#86c85c}
 .binario{position:absolute;inset:0;z-index:5;background:#010402;display:grid;place-items:center;overflow:hidden}
@@ -269,7 +269,7 @@ a:hover>.icone>svg{transform:translateY(-3px)}
   .galeria,.nmedias,.parede .galeria{--alto:215px;gap:11px}.npoucas{--alto:400px}.pasta-conteudo{padding:20px 18px}
   .proximo{margin:36px -18px -20px;padding:28px 18px 76px}
   .sobre{display:block}.sobre-foto{position:relative;height:min(118vw,62vh)}.sobre-texto{padding:26px 18px 36px}
-  .vibe-projeto{grid-template-columns:1fr}.vibe-tela{min-height:0;aspect-ratio:4/3;border-right:0;border-bottom:2px solid var(--borda)}
+  .vibe-projeto{grid-template-columns:1fr}.vibe-tela{min-height:0;aspect-ratio:3/4;border-right:0;border-bottom:2px solid var(--borda)}
   .controles-visor{flex-wrap:wrap;gap:8px;padding:8px}.legenda{flex:1 0 100%}.ferramentas{flex:1}.ferramentas .botao{flex:1;min-height:42px;padding:0 6px}
   .seta{top:auto;bottom:132px;width:50px;height:42px}.anterior{left:8px}.seguinte{right:8px}.ferramentas{margin-inline:56px}[data-zoom]{display:none}
   .arte-grande{width:min(100cqw,(100cqh - 8px)*var(--r))}

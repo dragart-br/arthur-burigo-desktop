@@ -9,7 +9,7 @@ O portfólio é um computador antigo. Cada trabalho é uma janela que dá para a
 - **Área de trabalho:** vitrine de destaques, pastas dos projetos e janelas soltas com trabalhos.
 - **Pastas:** cada projeto muda as cores das janelas e do papel de parede. "Todos os trabalhos" reúne tudo, com filtro de design e vídeo.
 - **Visualizador:** zoom, tela cheia, apresentação automática e player de vídeo (HLS, com MP4 de reserva).
-- **VibeCode:** terminal verde com abertura binária. As prévias ao vivo carregam ao clicar em "Rodar aqui dentro".
+- **VibeCode:** terminal verde com abertura binária. As prévias rodam sozinhas ao abrir.
 - **Contato:** janela fixa no canto inferior direito, que não fecha; encolhe para uma aba quando um projeto está aberto.
 - **Extras:** campo minado que revela um trabalho, `nao-clique.exe`, menu Iniciar e menu do botão direito.
 - **Celular:** uma coluna; as janelas soltas se empilham em cascata ao rolar.
@@ -96,7 +96,7 @@ Depois, execute novamente `PUBLICAR-NO-GITHUB.bat`. Cada envio para a branch `ma
 
 ## Observação sobre as prévias VibeCode
 
-As prévias carregam projetos externos (com `"embed": false`, o projeto mostra só o botão de visitar; `arte` escolhe o desenho em arame):
+As prévias carregam projetos externos (`embed` aponta para uma cópia local, como `dist/vibecode/trench/`; `arte` escolhe o desenho que aparece enquanto carrega):
 
 - `https://dmc-delorean-1985.melanciaraivosa.chatgpt.site/`
 - `https://whext2026-craft-obrasdecoragem.melanciaraivosa.chatgpt.site/`

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome Back to Trench</title>
+<meta name="claude:search" content="Welcome Back to Trench: zine interativo de fã com a discografia do Twenty One Pilots. Uma linha de fábrica 3D em retícula de duas cores passa cinco álbuns, de Blurryface a Breach; a pessoa tira um disco, gira, vira, puxa o vinil e abre cada faixa no YouTube. Também traz história em loop, símbolos, paletas por era e busca de músicas. Estética de distopia industrial com risografia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Reenie+Beanie&family=Rubik+Wet+Paint&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="inicio">
+<a class="pular" href="#faixas">Pular para a lista de faixas</a>
+<canvas id="cena" aria-hidden="true"></canvas>
+
+<header class="topo">
+  <a class="marca" href="#linha">Welcome Back to Trench</a>
+  <nav aria-label="Seções">
+    <a href="#historia">História</a><a href="#fora">Fora da lore</a><a href="#simbolos">Símbolos</a><a href="#tintas">Tintas</a><a href="#faixas">Faixas</a>
+  </nav>
+  <div class="chaves">
+    <button id="btn-tarja" type="button" aria-pressed="false">Tarjar teorias</button>
+    <button id="btn-som" type="button" aria-pressed="false">Som</button>
+  </div>
+</header>
+
+<main id="miolo">
+  <section id="linha" aria-label="Linha de prensagem: os cinco álbuns">
+    <div class="palco" id="palco">
+      <div class="abertura" id="abertura">
+        <div class="abertura-pe">
+          <img id="nome-banda" alt="Twenty One Pilots" width="724" height="189">
+          <div><p>cinco discos, de Blurryface a Breach</p><button class="botao" id="btn-ligar" type="button">Ligar a esteira</button></div>
+        </div>
+        <h1>Welcome Back to Trench</h1>
+      </div>
+      <div id="eras"></div>
+      <nav class="anos" id="anos" aria-label="Ir para uma era"></nav>
+      <img class="plana" id="plana" alt="" hidden>
+    </div>
+  </section>
+
+  <section id="historia" class="volta" aria-labelledby="t-historia">
+    <div class="volta-palco" id="volta">
+      <div class="volta-fundo" id="volta-fundo" aria-hidden="true"></div>
+      <div class="volta-anos" id="volta-anos" aria-hidden="true"></div>
+      <div id="volta-capas"></div>
+      <div class="volta-cacos" id="volta-cacos" aria-hidden="true"></div>
+      <h2 id="t-historia"><span>And we will</span> <span>try again.</span></h2>
+      <p class="volta-intro">Os cinco discos contam uma história só, e ela anda em círculo.</p>
+      <ol class="volta-textos" id="capitulos"></ol>
+      <p class="volta-faixa" id="volta-faixa" aria-hidden="true">And we will try again.</p>
+      <nav class="anos" id="volta-nav" aria-label="Ir para um capítulo da história"></nav>
+    </div>
+  </section>
+
+  <section id="gente" class="papel">
+    <div class="miolo">
+      <h2>Personagens e lugares</h2>
+      <dl class="fichario" id="personagens"></dl>
+    </div>
+  </section>
+
+  <section id="fora" class="fora" aria-labelledby="t-fora">
+    <div class="fora-palco" id="fora-palco" data-mundo="twenty-one-pilots">
+      <div class="estudio" id="fora-estudio" aria-hidden="true"><i class="faixa"></i><i class="bloco"></i><i class="linha"></i></div>
+      <canvas id="fora-desenho" aria-hidden="true"></canvas>
+      <div id="fora-discos"></div>
+      <header class="fora-topo"><h2 id="t-fora">Fora da lore</h2><p>Dois discos de antes de a história começar.</p></header>
+      <div id="fora-fichas"></div>
+      <nav class="anos" id="fora-nav" aria-label="Ir para um disco fora da lore"></nav>
+      <canvas id="fora-gosma" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <section id="simbolos" class="papel">
+    <div class="miolo">
+      <h2>Símbolos apreendidos</h2>
+      <p class="intro">O que atravessa a carreira. O selo <small class="selo">fã</small> marca teoria de fãs e <small class="selo">a conferir</small> marca o que ainda não tem fonte. A chave “Tarjar teorias”, no topo, cobre os dois.</p>
+      <div class="recortes" id="recortes"></div>
+      <h3>O logo muda a cada era</h3>
+      <p class="intro">Tyler costuma tratar o significado como algo que só ele entende, então as explicações que circulam são especulação.</p>
+      <ol class="logo" id="logo"></ol>
+    </div>
+  </section>
+
+  <section id="tintas" class="papel" aria-labelledby="t-tintas">
+    <div class="miolo"><h2 id="t-tintas">Escala de tintas</h2><p class="intro">Cor, letra e elementos de cada era. Não existe paleta oficial com códigos: os valores são aproximações ou levantamento de fãs.</p></div>
+    <div class="escala" id="escala"></div>
+  </section>
+
+  <section id="faixas" class="papel">
+    <div class="miolo">
+      <h2>Todas as faixas</h2>
+      <div class="busca">
+        <label for="campo-busca">Procurar música</label>
+        <input id="campo-busca" type="search" autocomplete="off" placeholder="Ex.: Chlorine">
+        <button class="botao" id="btn-sorte" type="button">Puxar uma no escuro</button>
+        <p id="achados" role="status"></p>
+      </div>
+      <div class="indice" id="indice"></div>
+      <h3>Sobras da linha</h3>
+      <div class="sobras" id="sobras"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="fontes" class="papel">
+  <div class="miolo">
+    <h2>Fontes consultadas</h2>
+    <div class="refs" id="refs"></div>
+    <p class="aviso">Zine de fã, sem vínculo com a banda ou com gravadoras. As capas e os logos pertencem à banda, aos artistas e à gravadora. O rótulo do disco de 2009 usa uma arte de AbbyAArts. Pesquisa de 21/12/2026.</p>
+  </div>
+</footer>
+
+<a class="simbolo" id="simbolo" href="#linha" aria-label="Voltar ao início"><i></i></a>
+
+<div id="bancada" role="dialog" aria-modal="true" aria-labelledby="b-nome" hidden>
+  <div class="mesa" id="mesa">
+    <div class="mesa-topo">
+      <button class="botao" id="btn-fechar" type="button">Devolver à linha</button>
+      <span><button class="botao quad" id="btn-ant" type="button" aria-label="Disco anterior">&larr;</button><button class="botao quad" id="btn-prox" type="button" aria-label="Próximo disco">&rarr;</button></span>
+    </div>
+    <img class="plana" id="plana-b" alt="" hidden>
+    <div class="mesa-base">
+      <p class="dica" id="dica">arraste para girar</p>
+      <button class="botao" id="btn-virar" type="button">Virar</button>
+      <button class="botao" id="btn-disco" type="button" aria-pressed="false">Puxar o disco</button>
+      <button class="botao" id="btn-luz" type="button">Passar luz</button>
+      <label class="botao" for="arquivo-capa" id="rot-capa">Trocar capa</label>
+      <input id="arquivo-capa" type="file" accept="image/*">
+      <button class="botao" id="btn-semfoto" type="button" hidden>Capa original</button>
+    </div>
+  </div>
+  <div class="encarte" id="encarte" tabindex="-1"></div>
+</div>
+
+<script src="js/fotos.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/capas.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="js/efeitos.js"></script>
+<script src="js/cena.js"></script>
+<script src="js/volta.js"></script>
+<script src="js/fora.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

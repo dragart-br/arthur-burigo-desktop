@@ -99,23 +99,30 @@ function abrirVibeCode(origem) {
   return wm.abrir({ id: 'vibecode', titulo: 'VibeCode', classe: 'vibe', tema: 'terminal', rota: 'vibecode', origem, largura: innerWidth * 0.84, altura: innerHeight * 0.88,
     montar(corpo) {
       corpo.innerHTML = `<div class="vibe-rolagem" tabindex="-1"><header class="vibe-topo"><div><p class="comando">arthur@portfolio:~$ ./open-vibecode</p><h2>VibeCode</h2><p>Experimentos digitais construídos entre direção de arte, código e exploração 3D.</p></div></header>
-        ${aba.projects.map((p, i) => `<article class="vibe-projeto"><div class="vibe-tela"><canvas aria-hidden="true"></canvas><p class="vibe-aviso" hidden>A prévia ao vivo não abre aqui dentro. Visite o site em uma nova aba.</p>${p.embed === false ? '' : `<button class="botao" data-rodar="${i}"><i class="i-tocar"></i>Rodar aqui dentro</button>`}</div>
+        ${aba.projects.map((p) => `<article class="vibe-projeto"><div class="vibe-tela"><canvas aria-hidden="true"></canvas><p class="vibe-aviso" hidden>A prévia ao vivo não abre aqui dentro. Visite o site em uma nova aba.</p></div>
           <div class="vibe-texto"><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><p class="vibe-etiquetas">${(p.tags || []).map((t) => `<span>&lt;${esc(t.toLowerCase())} /&gt;</span>`).join(' ')}</p><a class="botao principal" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Visitar o site<i class="i-fora"></i></a></div></article>`).join('')}</div>`;
       $$('.vibe-tela canvas', corpo).forEach((t, i) => carro(t, aba.projects[i].arte || 'esportivo'));
-      const rodar = (i) => {
-        const caixa = $$('.vibe-tela', corpo)[i]; if ($('iframe', caixa)) return;
-        const f = document.createElement('iframe');
-        f.title = `Prévia ao vivo: ${aba.projects[i].name}`;
+      // As prévias rodam sozinhas ao abrir; o desenho em arame aparece só enquanto carregam.
+      aba.projects.forEach((p, i) => {
+        const caixa = $$('.vibe-tela', corpo)[i], f = document.createElement('iframe'), src = new URL(p.embed || p.url, location.href);
+        f.title = `Prévia ao vivo: ${p.name}`; f.dataset.origem = src.origin;
         f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gamepad; gyroscope';
-        const bloqueio = () => { f.remove(); $('[data-rodar]', caixa).hidden = true; $('.vibe-aviso', caixa).hidden = false; };
-        document.addEventListener('securitypolicyviolation', bloqueio, { once: true });
-        f.addEventListener('load', () => { if (f.isConnected) f.classList.add('viva'); });
-        f.src = aba.projects[i].url; caixa.append(f); $('[data-rodar]', caixa).hidden = true;
-      };
-      $$('[data-rodar]', corpo).forEach((b) => b.addEventListener('click', () => rodar(+b.dataset.rodar)));
+        f.addEventListener('load', () => setTimeout(() => {
+          if (f.classList.contains('bloqueada')) return;
+          f.classList.add('viva'); $('canvas', caixa)?.remove();
+        }, 80));
+        f.src = src.href; caixa.append(f);
+      });
       portaoBinario(corpo);
     } });
 }
+// Se a página que hospeda o portfólio proibir um site externo, o aviso aparece no lugar da prévia.
+document.addEventListener('securitypolicyviolation', (e) => {
+  if (!/^(frame|child|default)-src/.test(e.effectiveDirective)) return;
+  $$('.vibe-tela iframe').filter((f) => e.blockedURI.startsWith(f.dataset.origem)).forEach((f) => {
+    f.classList.add('bloqueada'); f.hidden = true; $('.vibe-aviso', f.parentElement).hidden = false;
+  });
+});
 function portaoBinario(corpo) {
   if (reduzido.matches) return;
   const g = document.createElement('div'); g.className = 'binario'; g.setAttribute('aria-hidden', 'true');

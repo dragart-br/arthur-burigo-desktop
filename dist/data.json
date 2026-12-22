@@ -429,7 +429,7 @@
             "INTERATIVO"
           ],
           "arte": "disco",
-          "embed": false
+          "embed": "vibecode/trench/index.html"
         }
       ],
       "children": [],

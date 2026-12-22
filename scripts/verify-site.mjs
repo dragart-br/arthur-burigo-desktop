@@ -100,6 +100,7 @@ try {
 for (const tab of data?.tabs || []) {
   inspectFolder(tab);
   for (const project of tab.projects || []) {
+    requireFile(project.embed, `${tab.slug} / ${project.name} / cópia local`);
     try {
       const url = new URL(project.url);
       if (!['http:', 'https:'].includes(url.protocol)) throw new Error('protocolo inválido');
