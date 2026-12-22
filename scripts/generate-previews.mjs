@@ -32,10 +32,10 @@ for (const media of data.tabs.flatMap(collect)) {
       // Vídeos longos viram cinco cortes de 1,4 s; os curtos entram inteiros.
       const cuts = total > 24 ? [0.12, 0.3, 0.47, 0.64, 0.8].map((p) => [p * total, 1.4]) : [[0, Math.min(total, 8)]];
       const inputs = cuts.flatMap(([start, length]) => ['-ss', start.toFixed(2), '-t', String(length), '-i', source]);
-      const size = media.width > media.height ? 'scale=640:-2' : 'scale=400:-2';
+      const size = media.width > media.height ? 'scale=1280:-2' : 'scale=720:-2';
       const chain = cuts.map((_, i) => `[${i}:v]${size},fps=24,setsar=1,setpts=PTS-STARTPTS[v${i}]`).join(';');
       ffmpeg(...inputs, '-filter_complex', `${chain};${cuts.map((_, i) => `[v${i}]`).join('')}concat=n=${cuts.length}:v=1[out]`,
-        '-map', '[out]', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', join(site, loop));
+        '-map', '[out]', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', join(site, loop));
     }
     previews[media.id].loop = loop;
   }
