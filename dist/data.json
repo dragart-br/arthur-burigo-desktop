@@ -113,7 +113,7 @@
             },
             {
               "id": "aaa-jesse-owens-dezembeer-flying-horse-copia",
-              "name": "Flying horse - Copia",
+              "name": "Flying Horse",
               "kind": "image",
               "src": "media/2-aaa-jesse-owens--dezembeer--flying-horse-copia.webp",
               "poster": null,
@@ -189,7 +189,7 @@
               "media": [
                 {
                   "id": "aaa-jesse-owens-hp-de-ouro-abertura-magnific-sequencetype-texttovideo-b1cb9vl5y2",
-                  "name": "Abertura — HP de ouro",
+                  "name": "Vinheta HP de Ouro",
                   "kind": "video",
                   "src": "media/2-aaa-jesse-owens--hp-de-ouro--abertura--magnific-sequencetype-texttovideo-b1cb9vl5y2.mp4",
                   "poster": "media/2-aaa-jesse-owens--hp-de-ouro--abertura--magnific-sequencetype-texttovideo-b1cb9vl5y2--poster.webp",
@@ -204,7 +204,7 @@
           "media": [
             {
               "id": "aaa-jesse-owens-hp-de-ouro-abertura-hp-de-ouro-final-1",
-              "name": "Abertura hp de ouro final-1",
+              "name": "Abertura HP de Ouro",
               "kind": "video",
               "src": null,
               "poster": "media/2-aaa-jesse-owens--hp-de-ouro--abertura-hp-de-ouro-final-1--poster.webp",
@@ -562,6 +562,17 @@
           "duration": null
         },
         {
+          "id": "dolly-rebranding-9",
+          "name": "Prancha 09",
+          "kind": "image",
+          "src": "media/5-dolly-rebranding--9.webp",
+          "poster": null,
+          "hls": null,
+          "width": 1928,
+          "height": 1088,
+          "duration": null
+        },
+        {
           "id": "dolly-rebranding-10",
           "name": "Prancha 10",
           "kind": "image",
@@ -570,6 +581,28 @@
           "hls": null,
           "width": 1920,
           "height": 1080,
+          "duration": null
+        },
+        {
+          "id": "dolly-rebranding-11",
+          "name": "Prancha 11",
+          "kind": "image",
+          "src": "media/5-dolly-rebranding--11.webp",
+          "poster": null,
+          "hls": null,
+          "width": 1920,
+          "height": 1079,
+          "duration": null
+        },
+        {
+          "id": "dolly-rebranding-12",
+          "name": "Prancha 12",
+          "kind": "image",
+          "src": "media/5-dolly-rebranding--12.webp",
+          "poster": null,
+          "hls": null,
+          "width": 1920,
+          "height": 1079,
           "duration": null
         },
         {
@@ -615,39 +648,6 @@
           "width": 1920,
           "height": 1080,
           "duration": null
-        },
-        {
-          "id": "dolly-rebranding-9",
-          "name": "Prancha 09",
-          "kind": "image",
-          "src": "media/5-dolly-rebranding--9.webp",
-          "poster": null,
-          "hls": null,
-          "width": 1928,
-          "height": 1088,
-          "duration": null
-        },
-        {
-          "id": "dolly-rebranding-11",
-          "name": "Prancha 11",
-          "kind": "image",
-          "src": "media/5-dolly-rebranding--11.webp",
-          "poster": null,
-          "hls": null,
-          "width": 1920,
-          "height": 1079,
-          "duration": null
-        },
-        {
-          "id": "dolly-rebranding-12",
-          "name": "Prancha 12",
-          "kind": "image",
-          "src": "media/5-dolly-rebranding--12.webp",
-          "poster": null,
-          "hls": null,
-          "width": 1920,
-          "height": 1079,
-          "duration": null
         }
       ]
     },
@@ -659,7 +659,7 @@
       "media": [
         {
           "id": "ai-creative-sebastian-1",
-          "name": "Sebastian (1)",
+          "name": "Sebastian",
           "kind": "image",
           "src": "media/6-ai-creative--sebastian-1.webp",
           "poster": null,
@@ -1004,5 +1004,13 @@
       ],
       "media": []
     }
-  ]
+  ],
+  "desktop": {
+    "popups": [
+      "aaa-jesse-owens-dia-c-after-movie-v1-2",
+      "naapi-2",
+      "dolly-rebranding-1",
+      "aaa-jesse-owens-dezembeer-flying-horse-copia"
+    ]
+  }
 }

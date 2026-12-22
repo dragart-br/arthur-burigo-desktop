@@ -6,6 +6,7 @@
   "description": "Portfólio criativo de Arthur Búrigo, pronto para GitHub Pages.",
   "scripts": {
     "preview": "node scripts/serve.mjs",
-    "verify": "node scripts/verify-site.mjs"
+    "verify": "node scripts/verify-site.mjs",
+    "previews": "node scripts/generate-previews.mjs"
   }
 }

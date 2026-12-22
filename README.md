@@ -2,19 +2,17 @@
 
 Pacote completo da versão publicada do portfólio, preparado para GitHub Pages. O conteúdo do site fica em `dist/`, e a publicação automática já está configurada em `.github/workflows/deploy-pages.yml`.
 
-## O que foi preservado
+## Como o site funciona
 
-- Tela inicial de carregamento e dissolução em pixels.
-- Correções de altura e área segura para Safari no iPhone.
-- Navegação por abas e subpastas via hash.
-- Transição temática da área AAA Jesse Owens.
-- Animação binária de entrada da VibeCode.
-- Duas prévias ao vivo da VibeCode em `iframe`.
-- Galerias, ampliação de imagens e modal de vídeos.
-- Reprodução HLS com fallback em MP4.
-- Fontes, logo SVG, imagens, vídeos e pôsteres locais.
-- Responsividade para desktop e celular.
-- Preferência de movimento reduzido para acessibilidade.
+O portfólio é um computador antigo. Cada trabalho é uma janela: arrastar deixa rastro no papel de parede, clicar abre o projeto.
+
+- **Área de trabalho:** vitrine de destaques, pastas dos projetos e janelas soltas com trabalhos.
+- **Pastas:** cada projeto muda as cores das janelas e do papel de parede. "Todos os trabalhos" reúne tudo, com filtro de design e vídeo.
+- **Visualizador:** zoom, tela cheia, apresentação automática e player de vídeo (HLS, com MP4 de reserva).
+- **VibeCode:** terminal verde com abertura binária. As prévias ao vivo carregam ao clicar em "Rodar aqui dentro".
+- **Extras:** campo minado que revela um trabalho, `nao-clique.exe`, menu Iniciar e menu do botão direito.
+- **Celular:** uma coluna; as janelas soltas se empilham em cascata ao rolar.
+- **Acessibilidade:** navegação por teclado e versão sem animações para quem prefere movimento reduzido.
 
 ## Publicação rápida no Windows
 
@@ -85,21 +83,24 @@ Não abra `dist/index.html` diretamente com dois cliques: o navegador pode bloqu
 
 Edite os arquivos dentro de `dist/`, principalmente:
 
-- `dist/index.html`: estrutura inicial e conteúdo da seção Sobre mim.
-- `dist/data.json`: projetos, galerias e URLs da VibeCode.
-- `dist/style.css`: visual, responsividade e animações.
-- `dist/app.js`: navegação, transições, modais e reprodução de mídia.
+- `dist/data.json`: projetos, galerias, destaques e URLs da VibeCode. Em `desktop.popups` ficam os `id` das janelas soltas da primeira tela.
+- `dist/index.html`: nome, frase de abertura e o texto da janela Sobre mim.
+- `dist/style.css`: visual e temas de cor de cada projeto.
+- `dist/js/base.js`: qual tema e qual frase cada projeto usa.
+- `dist/js/papel.js`: paletas do papel de parede e rastro das janelas.
+
+Ao adicionar imagens ou vídeos, rode `npm run previews` (precisa do [ffmpeg](https://ffmpeg.org/)) para gerar miniaturas e trechos em loop. Sem isso o site continua funcionando, só que carrega os arquivos originais.
 
 Depois, execute novamente `PUBLICAR-NO-GITHUB.bat`. Cada envio para a branch `main` publica a nova versão automaticamente.
 
 ## Observação sobre as prévias VibeCode
 
-As duas prévias continuam funcionando como no site atual, mas carregam projetos externos:
+As duas prévias carregam projetos externos:
 
 - `https://dmc-delorean-1985.melanciaraivosa.chatgpt.site/`
 - `https://omo-dozi-astra-la-vista.arthurburigo120.chatgpt.site/`
 
-Por isso, essas prévias dependem de os dois projetos permanecerem online e permitirem abertura em `iframe`. Os botões **VISITE O SITE** também continuam apontando para esses endereços.
+Por isso, essas prévias dependem de os dois projetos permanecerem online e permitirem abertura em `iframe`. Os botões **Visitar o site** também continuam apontando para esses endereços.
 
 ## Estrutura
 
@@ -108,6 +109,7 @@ Por isso, essas prévias dependem de os dois projetos permanecerem online e perm
 ├── .github/workflows/deploy-pages.yml  # publicação automática
 ├── dist/                               # site completo
 ├── scripts/verify-site.mjs             # verificação de integridade
+├── scripts/generate-previews.mjs       # miniaturas e loops
 ├── scripts/serve.mjs                   # prévia local
 ├── PUBLICAR-NO-GITHUB.bat              # envio guiado no Windows
 ├── package.json

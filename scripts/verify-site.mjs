@@ -71,6 +71,15 @@ for (const required of [
   'style.css',
   'app.js',
   'data.json',
+  'previews.json',
+  'js/base.js',
+  'js/papel.js',
+  'js/janelas.js',
+  'js/carro.js',
+  'js/pastas.js',
+  'js/visor.js',
+  'js/extras.js',
+  'js/area.js',
   'media/Logo.svg',
   'media/portrait.webp',
   'fonts/pixel.ttf',
@@ -99,7 +108,22 @@ for (const tab of data?.tabs || []) {
   }
 }
 
-for (const file of ['index.html', 'style.css', 'app.js']) {
+try {
+  const previews = JSON.parse(readFileSync(join(siteRoot, 'previews.json'), 'utf8'));
+  for (const [id, preview] of Object.entries(previews)) {
+    requireFile(preview.thumb, `prévia ${id} / miniatura`);
+    requireFile(preview.loop, `prévia ${id} / loop`);
+  }
+  const ids = new Set();
+  const collect = (node) => { for (const media of node.media || []) ids.add(media.id); (node.children || []).forEach(collect); };
+  (data?.tabs || []).forEach(collect);
+  for (const id of ids) if (!previews[id]) warnings.push(`${id} ainda não tem miniatura (rode npm run previews)`);
+  for (const id of data?.desktop?.popups || []) if (!ids.has(id)) errors.push(`desktop.popups: peça inexistente (${id})`);
+} catch (error) {
+  errors.push(`previews.json inválido: ${error.message}`);
+}
+
+for (const file of ['index.html', 'style.css', 'app.js', ...readdirSync(join(siteRoot, 'js')).map((name) => `js/${name}`)]) {
   const source = readFileSync(join(siteRoot, file), 'utf8');
   const rootRelative = /(?:src|href)\s*=\s*["']\/(?!\/)|url\(\s*["']?\/(?!\/)/g;
   if (rootRelative.test(source)) {
