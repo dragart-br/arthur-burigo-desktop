@@ -13,7 +13,7 @@ const contato = (() => {
   function montar() {
     const c = conteudo.contato; if (!c) return;
     const linhas = [
-      c.instagram && `<a href="https://www.instagram.com/${esc(encodeURIComponent(c.instagram))}/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @${esc(c.instagram)}">${icone('instagram')}<span>@${esc(c.instagram)}</span><i class="i-fora"></i></a>`,
+      c.instagram && `<a href="https://www.instagram.com/${esc(encodeURIComponent(c.instagram))}/" target="_blank" rel="noopener noreferrer">${icone('instagram')}<span>Instagram</span><i class="i-fora"></i></a>`,
       c.linkedin && `<a href="${esc(c.linkedin)}" target="_blank" rel="noopener noreferrer">${icone('linkedin')}<span>LinkedIn</span><i class="i-fora"></i></a>`,
       c.email && `<div><a href="mailto:${esc(c.email)}" aria-label="E-mail: ${esc(c.email)}">${icone('email')}<span>${esc(c.email)}</span></a><button type="button" data-copiar aria-label="Copiar e-mail">Copiar</button></div>`,
     ].filter(Boolean);
