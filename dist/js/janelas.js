@@ -10,7 +10,7 @@ const wm = (() => {
     const el = document.createElement('section');
     el.className = `janela ${classe}`; el.dataset.tema = tema; el.tabIndex = -1;
     el.setAttribute('role', 'group'); el.setAttribute('aria-label', titulo);
-    el.innerHTML = `<header class="titulo"><span class="nome">${esc(titulo)}</span><span class="controles">${controles ? '<button data-acao="min" aria-label="Minimizar"><i class="i-min"></i></button><button data-acao="max" aria-label="Maximizar"><i class="i-max"></i></button>' : ''}<button data-acao="fechar" aria-label="Fechar"><i class="i-x"></i></button></span></header><div class="corpo"></div>${controles ? '<i class="puxador" aria-hidden="true"></i>' : ''}`;
+    el.innerHTML = `<header class="titulo">${controles ? '<button class="voltar" data-acao="voltar"><i></i>Voltar</button>' : ''}<span class="nome">${esc(titulo)}</span><span class="controles">${controles ? '<button data-acao="min" aria-label="Minimizar"><i class="i-min"></i></button><button data-acao="max" aria-label="Maximizar"><i class="i-max"></i></button>' : ''}<button data-acao="fechar" aria-label="Fechar"><i class="i-x"></i></button></span></header><div class="corpo"></div>${controles ? '<i class="puxador" aria-hidden="true"></i>' : ''}`;
     return el;
   }
   function posicionar(j, x, y, w, h) {
@@ -25,7 +25,7 @@ const wm = (() => {
     el.addEventListener('focusin', () => { if (ativa !== j.id) focar(j.id, false); });
     el.addEventListener('click', (e) => {
       const acao = e.target.closest('[data-acao]')?.dataset.acao;
-      if (acao === 'fechar') fechar(j.id); else if (acao === 'min') minimizar(j.id); else if (acao === 'max') maximizar(j);
+      if (acao === 'voltar') paginas.voltar(); else if (acao === 'fechar') fechar(j.id); else if (acao === 'min') minimizar(j.id); else if (acao === 'max') maximizar(j);
     });
     $('.titulo', el).addEventListener('dblclick', (e) => { if (!e.target.closest('button') && $('[data-acao="max"]', el)) maximizar(j); });
     arrastavel(j, opcoes.pega ? $(opcoes.pega, el) : $('.titulo', el));
@@ -93,7 +93,7 @@ const wm = (() => {
   }
   function minimizar(id) { const j = abertas.get(id); if (!j) return; j.el.hidden = true; j.min = true; j.aoMinimizar?.(); proxima(); }
   function maximizar(j) { j.el.classList.toggle('max'); $('[data-acao="max"]', j.el).setAttribute('aria-label', j.el.classList.contains('max') ? 'Restaurar' : 'Maximizar'); }
-  function trocarRota(rota) { if (decodeURIComponent(location.hash.slice(1)) !== rota) history.replaceState(null, '', `#${rota}`); }
+  function trocarRota(rota) { if (decodeURIComponent(location.hash.slice(1)) !== rota) history.replaceState(history.state, '', `#${rota}`); }
 
   function barra() {
     lista.innerHTML = [...abertas.values()].filter((j) => j.naBarra).map((j) => `<button data-id="${esc(j.id)}" class="${ativa === j.id && !j.el.hidden ? 'apertado' : ''}" ${ativa === j.id && !j.el.hidden ? 'aria-current="true"' : ''}><i data-tema="${j.el.dataset.tema}"></i><span>${esc(j.titulo)}</span></button>`).join('');

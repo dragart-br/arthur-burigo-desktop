@@ -12,7 +12,7 @@ O portfólio é um computador antigo. Cada trabalho é uma janela que dá para a
 - **VibeCode:** terminal verde com abertura binária. As prévias rodam sozinhas ao abrir.
 - **Contato:** janela fixa no canto inferior direito, que não fecha; encolhe para uma aba quando um projeto está aberto.
 - **Extras:** campo minado que revela um trabalho, `nao-clique.exe`, menu Iniciar e menu do botão direito.
-- **Celular:** uma coluna; as janelas soltas se empilham em cascata ao rolar.
+- **Celular:** páginas em vez de janelas (`dist/js/celular.js`): abas fixas embaixo (Início, Galeria, Sobre, Contato), botão Voltar e projetos em lista.
 - **Acessibilidade:** navegação por teclado e versão sem animações para quem prefere movimento reduzido.
 
 ## Publicação rápida no Windows

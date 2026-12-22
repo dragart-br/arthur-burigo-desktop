@@ -37,7 +37,7 @@ const visor = (() => {
     const m = pecas.get(id); if (!m || atual === m) return;
     const mudou = !atual || !$$('.tira a', j().el).some((a) => a.hash === `#ver/${id}`);
     vez++; soltarYoutube(); hls?.destroy(); hls = null; atual = m; j().rota = `ver/${id}`;
-    if (wm.ativa === 'visor') history.replaceState(null, '', `#ver/${id}`);
+    if (wm.ativa === 'visor') history.replaceState(history.state, '', `#ver/${id}`);
     const i = lista.indexOf(lista.find((x) => x.id === id));
     wm.titulo('visor', m.name, temaDe(m.slug)); document.title = `${m.name} — Arthur Búrigo`;
     q('.legenda b').textContent = `${m.name}  (${i + 1} de ${lista.length})`;
@@ -95,8 +95,19 @@ const visor = (() => {
     palco.addEventListener('pointerup', soltar); palco.addEventListener('pointercancel', soltar);
   }
 
-  const painel = (m) => `<div class="painel"><button class="botao" data-play aria-label="Reproduzir"><i class="i-tocar"></i></button><input type="range" min="0" max="1000" value="0" step="1" aria-label="Posição do vídeo" id="posicao"><time>0:00 / ${tempo(m.duration || 0)}</time><button class="botao" data-som aria-pressed="false">Som</button><input type="range" min="0" max="100" value="100" aria-label="Volume" id="volume"></div><p class="falha" hidden>Não foi possível carregar este vídeo. Tente abrir de novo.</p>`;
+  const painel = (m) => `<div class="painel"><button class="botao" data-play aria-label="Reproduzir"><i class="i-tocar"></i></button><input type="range" min="0" max="1000" value="0" step="1" aria-label="Posição do vídeo" id="posicao"><time>0:00 / ${tempo(m.duration || 0)}</time><button class="botao" data-som aria-pressed="false">Som</button><input type="range" min="0" max="100" value="100" aria-label="Volume" id="volume"><button class="botao" data-cheia>Tela cheia</button></div><p class="falha" hidden>Não foi possível carregar este vídeo. Tente abrir de novo.</p>`;
   const botaoPlay = (play, tocando) => { $('i', play).className = tocando ? 'i-pausa' : 'i-tocar'; play.setAttribute('aria-label', tocando ? 'Pausar' : 'Reproduzir'); };
+
+  // Tela cheia do celular. O iPhone só permite no próprio <video>; no YouTube, basta deitar o aparelho.
+  function ligarCheia(caixa, m, video) {
+    const b = $('[data-cheia]', caixa), corpo = $('.corpo', j().el);
+    if (!corpo.requestFullscreen && !video?.webkitEnterFullscreen) { b.remove(); return; }
+    b.onclick = async () => {
+      if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+      if (!corpo.requestFullscreen) { video.webkitEnterFullscreen(); return; }
+      try { await corpo.requestFullscreen(); if (m.width > m.height) await screen.orientation?.lock?.('landscape'); } catch { /* o aparelho não deixa girar sozinho */ }
+    };
+  }
 
   // Vídeo hospedado no YouTube, comandado pelos botões do site. Nada fica por cima dele enquanto toca.
   async function filmeYoutube(m) {
@@ -122,6 +133,7 @@ const visor = (() => {
     yt = { alternar, pausar, soltar };
 
     play.onclick = alternar; $('.capa', caixa).onclick = alternar;
+    ligarCheia(caixa, m);
     pos.oninput = () => { const t = pos.value / 1000 * (pronto ? duracao() : m.duration || 1); if (pronto) { player.seekTo(t, false); mostrarTempo(t, duracao()); } };
     pos.onchange = () => { if (pronto) player.seekTo(pos.value / 1000 * duracao(), true); };
     vol.style.setProperty('--p', '100%'); vol.oninput = () => { vol.style.setProperty('--p', `${vol.value}%`); mudo = false; pintarSom(); if (pronto) { player.unMute(); player.setVolume(+vol.value); } };
@@ -154,6 +166,7 @@ const visor = (() => {
     const v = $('video', caixa), pos = $('#posicao', caixa), vol = $('#volume', caixa), rel = $('time', caixa), play = $('[data-play]', caixa), som = $('[data-som]', caixa);
     const tocar = () => { if (!parado) v.play().catch(() => {}); }, alternar = () => { parado = false; if (v.paused) tocar(); else v.pause(); };
     play.onclick = alternar; v.onclick = alternar;
+    ligarCheia(caixa, m, v);
     v.onplay = v.onpause = () => { botaoPlay(play, !v.paused); caixa.classList.toggle('rodando', !v.paused); };
     v.ontimeupdate = () => { const d = v.duration || m.duration || 1; if (!pos.matches(':active')) pos.value = v.currentTime / d * 1000; pos.style.setProperty('--p', `${v.currentTime / d * 100}%`); rel.textContent = `${tempo(v.currentTime)} / ${tempo(d)}`; pos.setAttribute('aria-valuetext', rel.textContent); };
     pos.oninput = () => { v.currentTime = pos.value / 1000 * (v.duration || m.duration || 1); };

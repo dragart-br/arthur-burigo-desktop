@@ -8,7 +8,7 @@ const contato = (() => {
     email: '<path d="M1 3h14v10H1zM3 5v1h1v1h1v1h1v1h4V8h1V7h1V6h1V5h-1v1h-1v1h-1v1H6V7H5V6H4V5zM3 8v3h10V8h-1v1h-1v1H5V9H4V8z" fill-rule="evenodd"/>',
   };
   const icone = (k) => `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">${ICONES[k]}</svg>`;
-  function abrir(sim) { el.classList.toggle('encolhido', !sim); $('.contato-aba', el).setAttribute('aria-expanded', sim); }
+  function abrir(sim) { el.classList.toggle('encolhido', !sim); document.documentElement.classList.toggle('contato-aberto', sim); $('.contato-aba', el).setAttribute('aria-expanded', sim); }
 
   function montar() {
     const c = conteudo.contato; if (!c) return;
@@ -19,7 +19,7 @@ const contato = (() => {
     ].filter(Boolean);
     el.innerHTML = `<button type="button" class="contato-aba" aria-expanded="true" aria-controls="contato-lista"><span>Entre em contato</span><i aria-hidden="true"></i></button><div class="contato-lista" id="contato-lista">${linhas.join('')}</div>`;
     el.hidden = false; abrir(!celular.matches);
-    $('.contato-aba', el).addEventListener('click', () => abrir(el.classList.contains('encolhido')));
+    $('.contato-aba', el).addEventListener('click', () => (celular.matches ? paginas.contato() : abrir(el.classList.contains('encolhido'))));
     const b = $('[data-copiar]', el);
     b?.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(c.email); b.textContent = 'Copiado'; } catch { getSelection().selectAllChildren($('div a span', el)); b.textContent = 'Use Ctrl+C'; }
@@ -27,5 +27,5 @@ const contato = (() => {
     });
   }
   let tinha = false;
-  return { montar, programa(tem) { if (tem !== tinha && !el.hidden) abrir(!tem && !celular.matches); tinha = tem; } };
+  return { montar, abrir, get aberto() { return !el.hidden && !el.classList.contains('encolhido'); }, programa(tem) { if (tem !== tinha && !el.hidden) abrir(!tem && !celular.matches); tinha = tem; } };
 })();

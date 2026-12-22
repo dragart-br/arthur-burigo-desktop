@@ -3,7 +3,7 @@
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
-const celular = matchMedia('(max-width: 820px)');
+const celular = matchMedia('(max-width: 820px), (pointer: coarse) and (max-height: 540px)');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const espera = (ms) => new Promise((r) => setTimeout(r, reduzido.matches ? 0 : ms));
 const limite = (v, a, b) => Math.max(a, Math.min(b, v));

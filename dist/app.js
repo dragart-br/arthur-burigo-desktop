@@ -4,15 +4,17 @@ function sobreMim(origem) {
   wm.abrir({ id: 'sobre-mim', titulo: 'Sobre mim', classe: 'sobre-janela', rota: 'sobre-mim', origem, largura: 980, altura: 720, montar(corpo) { corpo.append($('#sobre-mim').content.cloneNode(true)); } });
 }
 let rotaAnterior = '';
-function navegar() {
+function navegar() { abrirRota(); paginas.marcar(); }
+function abrirRota() {
   const rota = decodeURIComponent(location.hash.slice(1)), [base] = rota.split('/'), origem = document.activeElement;
+  paginas.trocar(rota);
   if (rotaAnterior.startsWith('ver/') && base !== 'ver' && wm.abertas.has('visor')) wm.fechar('visor');
   rotaAnterior = rota; document.title = 'Arthur Búrigo — Art Director';
   if (base === 'sobre-mim') sobreMim(origem);
   else if (base === 'todos') pastas.abrir('todos', origem);
   else if (base === 'vibecode') abrirVibeCode(origem);
   else if (base === 'campo-minado') abrirCampoMinado(origem);
-  else if (base === 'nao-clique') { history.replaceState(null, '', '#area'); naoClique(origem); }
+  else if (base === 'nao-clique') { history.replaceState(history.state, '', '#area'); naoClique(origem); }
   else if (base === 'ver' && visor.abrir(rota.slice(4), origem)) return;
   else if (projetos().some((p) => p.slug === base)) pastas.abrir(rota, origem);
   else if (base === 'destaques') { wm.esconderProgramas(); wm.focar('destaques', false); wm.abertas.get('destaques')?.el.scrollIntoView({ block: 'center' }); }
@@ -31,7 +33,7 @@ document.addEventListener('click', (e) => { // clicar de novo no endereço atual
   const json = (u) => fetch(u, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw Error(u); return r.json(); });
   try {
     [conteudo, previas] = await Promise.all([conta(json('data.json')), conta(json('previews.json').catch(() => ({}))), conta(document.fonts.load('40px Pixel').catch(() => {}))]);
-    indexar(); area.montar();
+    indexar(); area.montar(); paginas.montar(); paginas.marcar();
     const prontas = Promise.all($$('#area img').map((i) => i.decode().catch(() => {})));
     await Promise.race([prontas, new Promise((r) => setTimeout(r, 4000))]); andou();
     await espera(450); andou(); await espera(260);

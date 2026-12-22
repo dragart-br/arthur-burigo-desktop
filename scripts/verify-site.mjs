@@ -81,6 +81,7 @@ for (const required of [
   'js/extras.js',
   'js/contato.js',
   'js/area.js',
+  'js/celular.js',
   'media/Logo.svg',
   'media/portrait.webp',
   'fonts/pixel.ttf',

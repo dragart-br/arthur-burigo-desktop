@@ -42,10 +42,14 @@ const pastas = (() => {
       <div class="filtros" role="group" aria-label="Filtrar">${filtros.map(([k, n, f]) => `<button class="botao" data-filtro="${k}" aria-pressed="${k === filtro}">${n} <small>${tudo.filter(f).length}</small></button>`).join('')}</div></header><div class="parede"></div>`;
     const pintar = (k) => {
       $$('[data-filtro]', alvo).forEach((b) => b.setAttribute('aria-pressed', b.dataset.filtro === k));
-      const itens = tudo.filter(filtros.find((f) => f[0] === k)[2]); visor.lista = itens;
-      $('.parede', alvo).innerHTML = galeria(itens, true); ligarLoops(alvo);
+      const serve = filtros.find((f) => f[0] === k)[2];
+      if (celular.matches) { // no celular, um grupo por projeto: a próxima peça é sempre do mesmo trabalho
+        const grupos = projetos().map((p) => [p, pecasDe(p).filter(serve)]).filter(([, l]) => l.length);
+        visor.lista = grupos.flatMap(([, l]) => l);
+        $('.parede', alvo).innerHTML = grupos.map(([p, l]) => `<section class="grupo" data-tema="${temaDe(p.slug)}"><h3><a href="#${p.slug}"><span>${esc(p.name)}</span><small>${plural(l.length, 'peça', 'peças')}</small></a></h3><div class="mosaico">${l.map((m) => `<a href="#ver/${esc(m.id)}" class="${m.kind === 'video' ? 'filme' : ''}" aria-label="${m.kind === 'video' ? 'Assistir' : 'Ampliar'}: ${esc(m.name)}, ${esc(m.pasta)}">${img(m, 'loading="lazy"')}${m.kind === 'video' ? '<i class="tocar" aria-hidden="true"></i>' : ''}</a>`).join('')}</div></section>`).join('');
+      } else { const itens = tudo.filter(serve); visor.lista = itens; $('.parede', alvo).innerHTML = galeria(itens, true); ligarLoops(alvo); }
     };
-    $$('[data-filtro]', alvo).forEach((b) => b.addEventListener('click', () => pintar(b.dataset.filtro)));
+    $$('[data-filtro]', alvo).forEach((b) => b.addEventListener('click', () => { pintar(b.dataset.filtro); wm.abertas.get('pasta').lista = visor.lista; }));
     pintar(filtro);
   }
   function telaProjeto(alvo, rota, no, trilha) {
@@ -99,7 +103,7 @@ function abrirVibeCode(origem) {
   return wm.abrir({ id: 'vibecode', titulo: 'VibeCode', classe: 'vibe', tema: 'terminal', rota: 'vibecode', origem, largura: innerWidth * 0.84, altura: innerHeight * 0.88,
     montar(corpo) {
       corpo.innerHTML = `<div class="vibe-rolagem" tabindex="-1"><header class="vibe-topo"><div><p class="comando">arthur@portfolio:~$ ./open-vibecode</p><h2>VibeCode</h2><p>Experimentos digitais construídos entre direção de arte, código e exploração 3D.</p></div></header>
-        ${aba.projects.map((p) => `<article class="vibe-projeto"><div class="vibe-tela"><canvas aria-hidden="true"></canvas><p class="vibe-aviso" hidden>A prévia ao vivo não abre aqui dentro. Visite o site em uma nova aba.</p></div>
+        ${aba.projects.map((p) => `<article class="vibe-projeto"><div class="vibe-tela"><canvas aria-hidden="true"></canvas><p class="vibe-aviso" hidden>A prévia ao vivo não abre aqui dentro. Visite o site em uma nova aba.</p></div><button type="button" class="vibe-toque" aria-pressed="false">Mexer no projeto</button>
           <div class="vibe-texto"><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><p class="vibe-etiquetas">${(p.tags || []).map((t) => `<span>&lt;${esc(t.toLowerCase())} /&gt;</span>`).join(' ')}</p><a class="botao principal" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Visitar o site<i class="i-fora"></i></a></div></article>`).join('')}</div>`;
       $$('.vibe-tela canvas', corpo).forEach((t, i) => carro(t, aba.projects[i].arte || 'esportivo'));
       // As prévias rodam sozinhas ao abrir; o desenho em arame aparece só enquanto carregam.
@@ -113,6 +117,13 @@ function abrirVibeCode(origem) {
         }, 80));
         f.src = src.href; caixa.append(f);
       });
+      // No celular a prévia roda, mas só recebe toques quando a pessoa pede; assim a página continua rolando.
+      $$('.vibe-projeto', corpo).forEach((a) => {
+        const b = $('.vibe-toque', a), mexer = (sim) => { a.classList.toggle('mexendo', sim); b.setAttribute('aria-pressed', sim); b.textContent = sim ? 'Parar de mexer' : 'Mexer no projeto'; };
+        b.addEventListener('click', () => mexer(!a.classList.contains('mexendo')));
+        $('.vibe-tela', a).addEventListener('click', () => { if (celular.matches) mexer(true); });
+        new IntersectionObserver(([e]) => { if (!e.isIntersecting) mexer(false); }).observe($('.vibe-tela', a));
+      });
       portaoBinario(corpo);
     } });
 }
@@ -120,7 +131,7 @@ function abrirVibeCode(origem) {
 document.addEventListener('securitypolicyviolation', (e) => {
   if (!/^(frame|child|default)-src/.test(e.effectiveDirective)) return;
   $$('.vibe-tela iframe, .vitrine-viva').filter((f) => e.blockedURI.startsWith(f.dataset.origem)).forEach((f) => {
-    f.classList.add('bloqueada'); f.hidden = true; const aviso = $('.vibe-aviso', f.parentElement); if (aviso) aviso.hidden = false;
+    f.classList.add('bloqueada'); f.hidden = true; const aviso = $('.vibe-aviso', f.parentElement); if (aviso) aviso.hidden = false; const toque = $('.vibe-toque', f.closest('.vibe-projeto') || document.createElement('i')); if (toque) toque.hidden = true;
   });
 });
 function portaoBinario(corpo) {

@@ -48,9 +48,14 @@ const area = (() => {
       $$('.passos button', el).forEach((b, i) => { b.toggleAttribute('aria-current', i === passo); b.classList.toggle('feito', i < passo); }); tempoVitrine = 0;
     };
     $('.passos', el).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { mostrar(+b.dataset.p); pausada = true; el.classList.add('pausada'); } });
+    // No celular os destaques não trocam sozinhos: a pessoa desliza ou toca no nome.
+    let toque = null, deslizou = 0; const palco = $('.vitrine-palco', el);
+    palco.addEventListener('touchstart', (e) => { toque = e.touches[0]; }, { passive: true });
+    palco.addEventListener('touchend', (e) => { const f = e.changedTouches[0], dx = f.clientX - (toque?.clientX ?? f.clientX), dy = f.clientY - (toque?.clientY ?? f.clientY); if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) { deslizou = performance.now(); mostrar(passo + (dx < 0 ? 1 : -1)); } }, { passive: true });
+    palco.addEventListener('click', (e) => { if (performance.now() - deslizou < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
     el.addEventListener('pointerenter', () => { el.dataset.sobre = 1; }); el.addEventListener('pointerleave', () => { delete el.dataset.sobre; });
     setInterval(() => { // avança em blocos, como a barra de progresso antiga
-      if (reduzido.matches || pausada || document.hidden || el.hidden || el.dataset.sobre || el.contains(document.activeElement) || document.documentElement.classList.contains('com-programa')) return;
+      if (reduzido.matches || celular.matches || pausada || document.hidden || el.hidden || el.dataset.sobre || el.contains(document.activeElement) || document.documentElement.classList.contains('com-programa')) return;
       const dura = itens[passo].embed ? 30 : 14; // em meios segundos
       tempoVitrine += 1; el.style.setProperty('--passo', `${tempoVitrine / dura * 100}%`); if (tempoVitrine >= dura) { mostrar(passo + 1); el.style.setProperty('--passo', '0%'); }
     }, 500);
@@ -74,7 +79,7 @@ const area = (() => {
 
   // Composição da primeira tela no desktop.
   function arrumar() {
-    if (celular.matches) return;
+    if (celular.matches) { $('.assinatura').style.cssText = ''; return; }
     const W = innerWidth, H = innerHeight - $('#barra').offsetHeight, xi = $('#icones').getBoundingClientRect().right + 26, util = W - xi - 26;
     let cw = util * 0.57; const pe = 32 + 126, nome = (w) => Math.min(w / 7.15, H * 0.16);
     while (cw > 360 && nome(cw) * 1.25 + 44 + cw * 9 / 16 + pe > H - 18) cw -= 8;
