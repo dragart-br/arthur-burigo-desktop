@@ -90,6 +90,8 @@ Edite os arquivos dentro de `dist/`, principalmente:
 - `dist/js/base.js`: qual tema e qual frase cada projeto usa.
 - `dist/js/papel.js`: paletas do papel de parede.
 
+Ao mudar `style.css` ou qualquer `.js`, troque o número depois de `?v=` em `dist/index.html`, para os navegadores não usarem a cópia antiga. O `data.json` se atualiza sozinho.
+
 Ao adicionar imagens ou vídeos, rode `npm run previews` (precisa do [ffmpeg](https://ffmpeg.org/)) para gerar miniaturas e trechos em loop. Sem isso o site continua funcionando, só que carrega os arquivos originais.
 
 Depois, execute novamente `PUBLICAR-NO-GITHUB.bat`. Cada envio para a branch `main` publica a nova versão automaticamente.

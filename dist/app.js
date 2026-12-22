@@ -28,7 +28,7 @@ document.addEventListener('click', (e) => { // clicar de novo no endereço atual
   const tela = $('#carregando'), blocos = $('#blocos'); let feito = 0; const total = 5;
   const andou = () => { feito++; blocos.style.width = `${feito / total * 100}%`; blocos.parentElement.setAttribute('aria-valuenow', Math.round(feito / total * 100)); };
   const conta = (p) => p.then((v) => { andou(); return v; });
-  const json = (u) => fetch(u).then((r) => { if (!r.ok) throw Error(u); return r.json(); });
+  const json = (u) => fetch(u, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw Error(u); return r.json(); });
   try {
     [conteudo, previas] = await Promise.all([conta(json('data.json')), conta(json('previews.json').catch(() => ({}))), conta(document.fonts.load('40px Pixel').catch(() => {}))]);
     indexar(); area.montar();
