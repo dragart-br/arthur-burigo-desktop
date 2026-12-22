@@ -69,7 +69,7 @@ img,video,canvas{display:block}img{max-width:100%}
 .icones{position:absolute;left:10px;top:12px;display:flex;gap:2px}
 .icones>div{display:flex;flex-direction:column;gap:2px}
 .icones a{width:104px;padding:7px 4px 5px;display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;text-align:center;font-size:13px;line-height:1.15;color:#fff}
-.icones a>span:last-child{padding:2px 5px;background:#0a1f66}
+.icones a>span:last-child{max-width:100%;padding:2px 5px;background:#0a1f66}
 .icones a:hover>span:last-child,.icones a:focus-visible>span:last-child{background:#fff;color:#0a1f66}
 .icone{height:46px;display:grid;place-items:center}.icone>svg{width:44px;height:44px}
 .pasta-icone{position:relative;display:block;width:56px;height:44px}
