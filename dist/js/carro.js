@@ -1,5 +1,5 @@
 'use strict';
-// Carro em arame para a VibeCode: arraste para girar, passe o mouse para abrir as portas.
+// Artes em arame da VibeCode (delorean, esportivo, disco, quadro): arraste para girar.
 function carro(tela, modelo = 'delorean') {
   const c = tela.getContext('2d'), D = modelo === 'delorean';
   // Perfil lateral (x = comprimento, y = altura) e meia largura da base e do teto.
@@ -22,6 +22,19 @@ function carro(tela, modelo = 'delorean') {
     add([[-2.12, .58, s * (lb + .01)], [2.1, D ? .52 : .42, s * (lb + .01)], [2.1, D ? .5 : .4, s * (lb + .01)], [-2.12, .56, s * (lb + .01)]], .9);
     for (const k of [.3, .62]) { const f = D ? 2.13 : 2.17, a = D ? [.42, .54] : [.3, .4]; add([[f, a[0], s * k], [f, a[0], s * (k + .24)], [f, a[1], s * (k + .24)], [f, a[1], s * k]], 1); }
     add([[-2.14, .56, s * .35], [-2.14, .56, s * .86], [-2.14, .76, s * .86], [-2.14, .76, s * .35]], 1);
+  }
+  if (modelo === 'disco') { // capa com o vinil saindo
+    faces.length = 0;
+    const anel = (r, vazio) => { add(Array.from({ length: 40 }, (_, k) => [.75 + Math.cos(k / 20 * Math.PI) * r, .75 + Math.sin(k / 20 * Math.PI) * r, 0]), vazio ? .5 : 1); faces.at(-1).vazio = vazio; };
+    anel(1.02); for (const r of [.9, .78, .66, .54]) anel(r, true); anel(.34, true); anel(.05, true);
+    for (const z of [-.06, .06]) { add([[-1.75, -.35, z], [.45, -.35, z], [.45, 1.85, z], [-1.75, 1.85, z]], 1); add([[-1.45, -.05, z * 1.1], [.15, -.05, z * 1.1], [.15, 1.55, z * 1.1], [-1.45, 1.55, z * 1.1]], .5); }
+  } else if (modelo === 'quadro') { // tela no cavalete
+    faces.length = 0;
+    const ret = (l, y0, y1, z, b) => add([[-l, y0, z], [l, y0, z], [l, y1, z], [-l, y1, z]], b);
+    ret(1.4, .1, 1.85, .06, 1); ret(1.4, .1, 1.85, -.06, 1); ret(1.22, .28, 1.67, -.08, .6);
+    add([[-1.22, .28, -.09], [-.5, 1.15, -.09], [0, .62, -.09], [.45, 1.35, -.09], [1.22, .28, -.09]], 1);
+    for (const s of [-1, 1]) add([[s * .95, -.5, -.1], [s * 1.05, -.5, -.1], [s * .28, 2.1, .1], [s * .2, 2.1, .1]], .8);
+    add([[-.05, -.5, 1], [.05, -.5, 1], [.04, 2.05, .12], [-.04, 2.05, .12]], .7); add([[-1.5, .02, -.18], [1.5, .02, -.18], [1.5, .1, -.18], [-1.5, .1, -.18]], 1);
   }
   const porta = (s, ang) => { // asa de gaivota: gira presa ao teto
     const eixo = [1.2, lt * .8], giro = ([x, y, z]) => { const dy = y - eixo[0], dz = z - eixo[1], k = Math.cos(ang), q = Math.sin(ang); return [x, eixo[0] + dy * k + dz * q, s * (eixo[1] - dy * q + dz * k)]; };
@@ -46,10 +59,10 @@ function carro(tela, modelo = 'delorean') {
     for (let i = -5; i <= 5; i++) { let a = pr([i, -.02, -4]), b = pr([i, -.02, 4]); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); a = pr([-5, -.02, i * .8]); b = pr([5, -.02, i * .8]); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); }
     c.stroke();
     const todas = D ? [...faces, ...porta(1, abre * 1.75), ...porta(-1, abre * 1.75)] : faces;
-    const pj = todas.map((f) => { const q = f.p.map(pr); return { q, z: q.reduce((s, p) => s + p[2], 0) / q.length, b: f.brilho }; }).sort((a, b) => b.z - a.z);
+    const pj = todas.map((f) => { const q = f.p.map(pr); return { q, z: q.reduce((s, p) => s + p[2], 0) / q.length, b: f.brilho, vazio: f.vazio }; }).sort((a, b) => b.z - a.z);
     for (const f of pj) {
       c.beginPath(); f.q.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath();
-      c.fillStyle = 'rgba(3,14,6,.82)'; c.fill(); c.strokeStyle = `rgba(184,255,61,${.35 + .65 * f.b})`; c.lineWidth = 1.2; c.stroke();
+      c.fillStyle = 'rgba(3,14,6,.82)'; if (!f.vazio) c.fill(); c.strokeStyle = `rgba(184,255,61,${.35 + .65 * f.b})`; c.lineWidth = 1.2; c.stroke();
     }
   }
   tela.addEventListener('pointerdown', (e) => { arr = { x: e.clientX, y: e.clientY, a: ang, i: inc }; tela.setPointerCapture(e.pointerId); e.stopPropagation(); });

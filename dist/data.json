@@ -398,7 +398,8 @@
           "tags": [
             "EXPERIÊNCIA 3D",
             "INTERATIVO"
-          ]
+          ],
+          "arte": "delorean"
         },
         {
           "name": "OMO-DOZI: astra la vista",
@@ -407,7 +408,28 @@
           "tags": [
             "WEBGL",
             "RENDERIZAÇÃO 3D"
-          ]
+          ],
+          "arte": "esportivo"
+        },
+        {
+          "name": "Craft: Obras de Coragem",
+          "description": "Experiência digital WHEXT 2026.",
+          "url": "https://whext2026-craft-obrasdecoragem.melanciaraivosa.chatgpt.site/",
+          "tags": [
+            "WHEXT 2026"
+          ],
+          "arte": "quadro"
+        },
+        {
+          "name": "Welcome Back to Trench",
+          "description": "Zine interativo de fã com a discografia do Twenty One Pilots. Uma linha de fábrica em 3D passa cinco álbuns, de Blurryface a Breach: dá para tirar um disco, girar, virar e puxar o vinil.",
+          "url": "https://claude.ai/artifact/PhK6LqCoKU4vYp6987cAd5#linha",
+          "tags": [
+            "EXPERIÊNCIA 3D",
+            "INTERATIVO"
+          ],
+          "arte": "disco",
+          "embed": false
         }
       ],
       "children": [],

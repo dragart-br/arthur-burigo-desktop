@@ -96,12 +96,13 @@ Depois, execute novamente `PUBLICAR-NO-GITHUB.bat`. Cada envio para a branch `ma
 
 ## Observação sobre as prévias VibeCode
 
-As duas prévias carregam projetos externos:
+As prévias carregam projetos externos (com `"embed": false`, o projeto mostra só o botão de visitar; `arte` escolhe o desenho em arame):
 
 - `https://dmc-delorean-1985.melanciaraivosa.chatgpt.site/`
+- `https://whext2026-craft-obrasdecoragem.melanciaraivosa.chatgpt.site/`
 - `https://omo-dozi-astra-la-vista.arthurburigo120.chatgpt.site/`
 
-Por isso, essas prévias dependem de os dois projetos permanecerem online e permitirem abertura em `iframe`. Os botões **Visitar o site** também continuam apontando para esses endereços.
+Por isso, essas prévias dependem de os projetos permanecerem online e permitirem abertura em `iframe`. Os botões **Visitar o site** também continuam apontando para esses endereços.
 
 ## Estrutura
 

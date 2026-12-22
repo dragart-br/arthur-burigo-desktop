@@ -99,9 +99,9 @@ function abrirVibeCode(origem) {
   return wm.abrir({ id: 'vibecode', titulo: 'VibeCode', classe: 'vibe', tema: 'terminal', rota: 'vibecode', origem, largura: innerWidth * 0.84, altura: innerHeight * 0.88,
     montar(corpo) {
       corpo.innerHTML = `<div class="vibe-rolagem" tabindex="-1"><header class="vibe-topo"><div><p class="comando">arthur@portfolio:~$ ./open-vibecode</p><h2>VibeCode</h2><p>Experimentos digitais construídos entre direção de arte, código e exploração 3D.</p></div></header>
-        ${aba.projects.map((p, i) => `<article class="vibe-projeto"><div class="vibe-tela"><canvas aria-hidden="true"></canvas><p class="vibe-aviso" hidden>A prévia ao vivo não abre aqui dentro. Visite o site em uma nova aba.</p><button class="botao" data-rodar="${i}"><i class="i-tocar"></i>Rodar aqui dentro</button></div>
+        ${aba.projects.map((p, i) => `<article class="vibe-projeto"><div class="vibe-tela"><canvas aria-hidden="true"></canvas><p class="vibe-aviso" hidden>A prévia ao vivo não abre aqui dentro. Visite o site em uma nova aba.</p>${p.embed === false ? '' : `<button class="botao" data-rodar="${i}"><i class="i-tocar"></i>Rodar aqui dentro</button>`}</div>
           <div class="vibe-texto"><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><p class="vibe-etiquetas">${(p.tags || []).map((t) => `<span>&lt;${esc(t.toLowerCase())} /&gt;</span>`).join(' ')}</p><a class="botao principal" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Visitar o site<i class="i-fora"></i></a></div></article>`).join('')}</div>`;
-      $$('.vibe-tela canvas', corpo).forEach((t, i) => carro(t, i ? 'esportivo' : 'delorean'));
+      $$('.vibe-tela canvas', corpo).forEach((t, i) => carro(t, aba.projects[i].arte || 'esportivo'));
       const rodar = (i) => {
         const caixa = $$('.vibe-tela', corpo)[i]; if ($('iframe', caixa)) return;
         const f = document.createElement('iframe');
