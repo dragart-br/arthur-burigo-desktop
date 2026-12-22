@@ -408,16 +408,6 @@
           "arte": "delorean"
         },
         {
-          "name": "OMO-DOZI: astra la vista",
-          "description": "Página virtual focada na interação de um carro esportivo fictício utilizado para testar os níveis de renderização 3D e exploração de WebGL do GPT-6 Astra.",
-          "url": "https://omo-dozi-astra-la-vista.arthurburigo120.chatgpt.site/",
-          "tags": [
-            "WEBGL",
-            "RENDERIZAÇÃO 3D"
-          ],
-          "arte": "esportivo"
-        },
-        {
           "name": "WHEXT 2026",
           "description": "Craft é obra de coragem.",
           "url": "https://whext2026-craft-obrasdecoragem.melanciaraivosa.chatgpt.site/",

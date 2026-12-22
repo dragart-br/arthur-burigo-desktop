@@ -103,7 +103,6 @@ As prévias carregam projetos externos (`embed` aponta para uma cópia local, co
 
 - `https://dmc-delorean-1985.melanciaraivosa.chatgpt.site/`
 - `https://whext2026-craft-obrasdecoragem.melanciaraivosa.chatgpt.site/`
-- `https://omo-dozi-astra-la-vista.arthurburigo120.chatgpt.site/`
 
 Por isso, essas prévias dependem de os projetos permanecerem online e permitirem abertura em `iframe`. Os botões **Visitar o site** também continuam apontando para esses endereços.
 
