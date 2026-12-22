@@ -256,7 +256,7 @@ a:hover>.icone>svg{transform:translateY(-3px)}
   #area .janela{position:relative;left:auto;top:auto;width:100%;height:auto;z-index:calc(var(--i) + 1)!important;box-shadow:5px 5px 0 #0a1f66}
   #area .vitrine{order:1;margin-top:20px}.vitrine .titulo,.solta .titulo{cursor:default;touch-action:auto}
   .vitrine-pe{height:auto;flex-direction:column;align-items:stretch;gap:12px;padding:15px}.vitrine-texto{min-height:92px}.vitrine-texto h2{font-size:30px}
-  .passos button{padding:0 4px;height:44px}
+  .passos button{padding:0 4px;height:44px}.passos span{white-space:normal;line-height:1.15}
   .icones{order:2;position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:14px 6px;margin:30px 0 34px}.icones>div{display:contents}.icones a{width:auto;padding:4px 0}.icone{height:58px}.icone>svg{width:52px;height:52px}.pasta-icone{transform:scale(1.18)}
   #area .solta{order:3;position:sticky;top:calc(10px + env(safe-area-inset-top) + var(--i)*34px);margin-bottom:26px;width:min(100%,calc((100svh - 300px)*var(--rr,1)));align-self:center}
   .solta .arte{touch-action:auto;cursor:pointer;max-height:calc(100svh - 270px);width:100%}

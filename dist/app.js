@@ -1,5 +1,5 @@
 'use strict';
-// Início e rotas. Cada janela tem um endereço: #todos, #aaa-jesse-owens/dezembeer, #ver/<id>…
+// Início e rotas. Cada janela tem um endereço: #todos, #aaa-jesse-owens/dezembeer-2026, #ver/<id>…
 function sobreMim(origem) {
   wm.abrir({ id: 'sobre-mim', titulo: 'Sobre mim', classe: 'sobre-janela', rota: 'sobre-mim', origem, largura: 980, altura: 720, montar(corpo) { corpo.append($('#sobre-mim').content.cloneNode(true)); } });
 }

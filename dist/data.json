@@ -27,9 +27,9 @@
       "media": [],
       "highlights": [
         {
-          "name": "Dezembeer",
+          "name": "Dezembeer 2025",
           "description": "Desenvolvimento de key visual e posts para divulgação em redes sociais.",
-          "target": "aaa-jesse-owens/dezembeer",
+          "target": "aaa-jesse-owens/dezembeer-2025",
           "image": "media/2-aaa-jesse-owens--dezembeer--kv-novembeer.webp",
           "label": "Direção de arte"
         },
@@ -62,8 +62,50 @@
       "path": "2. AAA Jesse Owens",
       "children": [
         {
-          "name": "Dezembeer",
-          "slug": "dezembeer",
+          "name": "Dezembeer 2026",
+          "slug": "dezembeer-2026",
+          "path": "2. AAA Jesse Owens/Dezembeer 2026",
+          "children": [],
+          "media": [
+            {
+              "id": "aaa-jesse-owens-dezembeer-2026-key-visual",
+              "name": "Key visual",
+              "kind": "image",
+              "src": "media/2-aaa-jesse-owens--dezembeer-2026--key-visual.webp",
+              "poster": null,
+              "hls": null,
+              "width": 1494,
+              "height": 2000,
+              "duration": null
+            },
+            {
+              "id": "aaa-jesse-owens-dezembeer-2026-logo",
+              "name": "Logo",
+              "kind": "image",
+              "src": "media/2-aaa-jesse-owens--dezembeer-2026--logo.webp",
+              "poster": null,
+              "hls": null,
+              "width": 1920,
+              "height": 1080,
+              "duration": null
+            },
+            {
+              "id": "aaa-jesse-owens-dezembeer-2026-assinatura",
+              "name": "Assinatura",
+              "kind": "image",
+              "src": "media/2-aaa-jesse-owens--dezembeer-2026--assinatura.webp",
+              "poster": null,
+              "hls": null,
+              "width": 1920,
+              "height": 1080,
+              "duration": null
+            }
+          ],
+          "description": "Key visual, logo e assinatura."
+        },
+        {
+          "name": "Dezembeer 2025",
+          "slug": "dezembeer-2025",
           "path": "2. AAA Jesse Owens/Dezembeer",
           "children": [],
           "media": [
@@ -1010,7 +1052,7 @@
       "aaa-jesse-owens-dia-c-after-movie-v1-2",
       "naapi-2",
       "dolly-rebranding-1",
-      "aaa-jesse-owens-dezembeer-flying-horse-copia"
+      "aaa-jesse-owens-dezembeer-2026-key-visual"
     ]
   },
   "contato": {

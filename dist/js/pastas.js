@@ -54,7 +54,7 @@ const pastas = (() => {
     const ordem = projetos(), prox = ordem[(ordem.indexOf(raiz) + 1) % ordem.length];
     visor.lista = itens;
     const fichas = raiz.children?.length ? `<nav class="fichas" aria-label="Pastas de ${esc(raiz.name)}"><a href="#${raiz.slug}" ${no === raiz ? 'aria-current="page"' : ''}>Tudo</a>${raiz.children.map((c) => `<a href="#${raiz.slug}/${c.slug}" ${trilha[1] === c ? 'aria-current="page"' : ''}>${esc(nomePasta(c.name))}</a>`).join('')}</nav>` : '';
-    alvo.innerHTML = `<header class="pasta-topo"><div><h2>${esc(nomePasta(no.name))}</h2><p>${esc(destaque?.description || PROJETOS[raiz.slug]?.linha || '')}</p></div>
+    alvo.innerHTML = `<header class="pasta-topo"><div><h2>${esc(nomePasta(no.name))}</h2><p>${esc(destaque?.description || no.description || PROJETOS[raiz.slug]?.linha || '')}</p></div>
       <button class="botao principal" data-apresentar><i class="i-tocar"></i>Apresentar ${plural(itens.length, 'peça', 'peças')}</button></header>${fichas}
       ${partes.map((s) => `<section class="secao">${s.nome && partes.length > 1 ? `<h3><a href="#${s.rota}">${esc(s.nome)}</a></h3>` : ''}${galeria(s.itens)}</section>`).join('')}
       <a class="proximo" href="#${prox.slug}" data-tema="${temaDe(prox.slug)}"><span>Próximo projeto</span><b>${esc(prox.name)}</b></a>`;
