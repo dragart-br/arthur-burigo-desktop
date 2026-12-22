@@ -92,7 +92,7 @@ const wm = (() => {
     if (j.origem?.isConnected) j.origem.focus({ preventScroll: true });
   }
   function minimizar(id) { const j = abertas.get(id); if (!j) return; j.el.hidden = true; j.min = true; j.aoMinimizar?.(); proxima(); }
-  function maximizar(j) { j.el.classList.toggle('max'); $('[data-acao="max"]', j.el).setAttribute('aria-label', j.el.classList.contains('max') ? 'Restaurar' : 'Maximizar'); }
+  function maximizar(j) { j.el.classList.toggle('max'); textos.refazer(); $('[data-acao="max"]', j.el).setAttribute('aria-label', j.el.classList.contains('max') ? 'Restaurar' : 'Maximizar'); }
   function trocarRota(rota) { if (decodeURIComponent(location.hash.slice(1)) !== rota) history.replaceState(history.state, '', `#${rota}`); }
 
   function barra() {
@@ -141,7 +141,7 @@ const wm = (() => {
     let p = null;
     alvo.addEventListener('pointerdown', (e) => { const r = j.el.getBoundingClientRect(); p = { x: e.clientX, y: e.clientY, w: r.width, h: r.height }; alvo.setPointerCapture(e.pointerId); e.preventDefault(); });
     alvo.addEventListener('pointermove', (e) => { if (p) posicionar(j, null, null, Math.max(340, p.w + e.clientX - p.x), Math.max(260, p.h + e.clientY - p.y)); });
-    alvo.addEventListener('pointerup', () => { p = null; }); alvo.addEventListener('pointercancel', () => { p = null; });
+    const soltar = () => { p = null; textos.refazer(); }; alvo.addEventListener('pointerup', soltar); alvo.addEventListener('pointercancel', soltar);
   }
 
   addEventListener('keydown', (e) => {

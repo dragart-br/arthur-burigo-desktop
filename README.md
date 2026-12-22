@@ -88,6 +88,7 @@ Edite os arquivos dentro de `dist/`, principalmente:
 - `dist/index.html`: nome, frase de abertura e o texto da janela Sobre mim.
 - `dist/style.css`: visual e temas de cor de cada projeto.
 - `dist/js/base.js`: qual tema e qual frase cada projeto usa.
+- `dist/js/textos.js`: evita palavras soltas no fim das linhas, inclusive nos textos criados depois.
 - `dist/js/papel.js`: paletas do papel de parede.
 
 Ao mudar `style.css` ou qualquer `.js`, troque o número depois de `?v=` em `dist/index.html`, para os navegadores não usarem a cópia antiga. O `data.json` se atualiza sozinho.

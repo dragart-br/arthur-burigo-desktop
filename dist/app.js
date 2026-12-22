@@ -34,7 +34,7 @@ document.addEventListener('click', (e) => { // clicar de novo no endereço atual
   try {
     [conteudo, previas] = await Promise.all([conta(json('data.json')), conta(json('previews.json').catch(() => ({}))), conta(document.fonts.load('40px Pixel').catch(() => {}))]);
     indexar(); area.montar(); paginas.montar(); paginas.marcar();
-    const prontas = Promise.all($$('#area img').map((i) => i.decode().catch(() => {})));
+    const prontas = Promise.all($$('#area img:not([loading=lazy])').map((i) => i.decode().catch(() => {})));
     await Promise.race([prontas, new Promise((r) => setTimeout(r, 4000))]); andou();
     await espera(450); andou(); await espera(260);
     const direto = decodeURIComponent(location.hash.slice(1)).split('/')[0]; if (direto && !['area', 'nao-clique'].includes(direto)) navegar();

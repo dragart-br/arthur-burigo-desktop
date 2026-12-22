@@ -73,6 +73,7 @@ for (const required of [
   'data.json',
   'previews.json',
   'js/base.js',
+  'js/textos.js',
   'js/papel.js',
   'js/janelas.js',
   'js/carro.js',
