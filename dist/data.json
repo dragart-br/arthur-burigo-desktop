@@ -731,6 +731,28 @@
           "width": 1080,
           "height": 1920,
           "duration": null
+        },
+        {
+          "id": "ai-creative-dragao-sakura",
+          "name": "Dragão & Sakura",
+          "kind": "image",
+          "src": "media/6-ai-creative--dragao-sakura.webp",
+          "poster": null,
+          "hls": null,
+          "width": 3840,
+          "height": 2143,
+          "duration": null
+        },
+        {
+          "id": "ai-creative-mascara-vermelha",
+          "name": "Máscara vermelha",
+          "kind": "image",
+          "src": "media/6-ai-creative--mascara-vermelha.webp",
+          "poster": null,
+          "hls": null,
+          "width": 2000,
+          "height": 1116,
+          "duration": null
         }
       ]
     },
