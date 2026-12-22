@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync, statSync, lstatSync } from 'node:fs';
-import { dirname, extname, join, normalize, relative, resolve } from 'node:path';
+import { dirname, extname, join, normalize, relative, resolve, sep } from 'node:path';
 
 const projectRoot = resolve(import.meta.dirname, '..');
 const siteRoot = join(projectRoot, 'dist');
@@ -15,7 +15,7 @@ function requireFile(value, source) {
   if (!value || /^(?:https?:|data:|#)/i.test(value)) return;
   const rel = sitePath(value);
   const full = resolve(siteRoot, rel);
-  if (full !== siteRoot && !full.startsWith(siteRoot + '/')) {
+  if (full !== siteRoot && !full.startsWith(siteRoot + sep)) {
     errors.push(`${source}: caminho fora de dist (${value})`);
     return;
   }
