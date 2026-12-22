@@ -79,6 +79,7 @@ for (const required of [
   'js/pastas.js',
   'js/visor.js',
   'js/extras.js',
+  'js/contato.js',
   'js/area.js',
   'media/Logo.svg',
   'media/portrait.webp',

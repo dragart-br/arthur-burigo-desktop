@@ -10,6 +10,7 @@ O portfólio é um computador antigo. Cada trabalho é uma janela que dá para a
 - **Pastas:** cada projeto muda as cores das janelas e do papel de parede. "Todos os trabalhos" reúne tudo, com filtro de design e vídeo.
 - **Visualizador:** zoom, tela cheia, apresentação automática e player de vídeo (HLS, com MP4 de reserva).
 - **VibeCode:** terminal verde com abertura binária. As prévias ao vivo carregam ao clicar em "Rodar aqui dentro".
+- **Contato:** janela fixa no canto inferior direito, que não fecha; encolhe para uma aba quando um projeto está aberto.
 - **Extras:** campo minado que revela um trabalho, `nao-clique.exe`, menu Iniciar e menu do botão direito.
 - **Celular:** uma coluna; as janelas soltas se empilham em cascata ao rolar.
 - **Acessibilidade:** navegação por teclado e versão sem animações para quem prefere movimento reduzido.
@@ -83,7 +84,7 @@ Não abra `dist/index.html` diretamente com dois cliques: o navegador pode bloqu
 
 Edite os arquivos dentro de `dist/`, principalmente:
 
-- `dist/data.json`: projetos, galerias, destaques e URLs da VibeCode. Em `desktop.popups` ficam os `id` das janelas soltas da primeira tela.
+- `dist/data.json`: projetos, galerias, destaques e URLs da VibeCode. Em `desktop.popups` ficam os `id` das janelas soltas da primeira tela e, em `contato`, seu Instagram, LinkedIn e e-mail.
 - `dist/index.html`: nome, frase de abertura e o texto da janela Sobre mim.
 - `dist/style.css`: visual e temas de cor de cada projeto.
 - `dist/js/base.js`: qual tema e qual frase cada projeto usa.

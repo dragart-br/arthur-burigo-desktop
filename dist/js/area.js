@@ -72,7 +72,7 @@ const area = (() => {
     const topo = assinatura.offsetTop + assinatura.offsetHeight + 14, v = wm.abertas.get('destaques');
     if (v) wm.posicionar(v, xi, topo + Math.max(0, (H - 18 - topo - cw * 9 / 16 - pe) * 0.45), cw);
     const x0 = xi + cw + 22, rw = W - 22 - x0, esc_ = Math.min(rw, H * 0.68), sobra = rw - esc_;
-    const LUGARES = [[0, 0.035, 0.47], [0.02, 0.5, 0.74], [0.58, 0.5, 0.42], [0.26, 0.765, 0.62], [0.49, 0.085, 0.51], [0.2, 0.3, 0.5], [0.3, 0.2, 0.5]];
+    const LUGARES = [[0, 0.03, 0.47], [-0.02, 0.44, 0.66], [0.6, 0.42, 0.4], [-0.01, 0.745, 0.44], [0.49, 0.07, 0.51], [0.2, 0.3, 0.5], [0.3, 0.2, 0.5]];
     let k = 0;
     for (const j of wm.abertas.values()) if (j.id.startsWith('solta')) {
       const [fx, fy, fw] = LUGARES[k++ % LUGARES.length], w = fw * esc_, h = w / j.el.dataset.r + 34; j.el.hidden = false;
@@ -110,5 +110,5 @@ const area = (() => {
 
   let largura = innerWidth, altura = innerHeight;
   addEventListener('resize', () => { if (Math.abs(innerWidth - largura) < 2 && Math.abs(innerHeight - altura) < 2) return; largura = innerWidth; altura = innerHeight; clearTimeout(arrumar.t); arrumar.t = setTimeout(arrumar, 120); });
-  return { montar() { icones(); vitrine(); soltas(); montarMenu(); arrumar(); } };
+  return { montar() { contato.montar(); icones(); vitrine(); soltas(); montarMenu(); arrumar(); } };
 })();

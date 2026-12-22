@@ -74,7 +74,8 @@ const wm = (() => {
   function ambiente() {
     const j = abertas.get(ativa), tema = j && !j.daArea && !j.el.hidden ? j.el.dataset.tema : 'azul';
     document.body.dataset.tema = tema; papel.tema(wm.fundo || tema);
-    document.documentElement.classList.toggle('com-programa', [...abertas.values()].some((o) => o.naBarra && !o.daArea && !o.el.hidden));
+    const tem = [...abertas.values()].some((o) => o.naBarra && !o.daArea && !o.el.hidden);
+    document.documentElement.classList.toggle('com-programa', tem); contato.programa(tem);
     $('meta[name="theme-color"]').content = getComputedStyle(document.body).getPropertyValue('--accent').trim();
   }
   function proxima() {
