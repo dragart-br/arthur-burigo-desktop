@@ -76,7 +76,6 @@ const pastas = (() => {
     const j = wm.abertas.get('pasta');
     if (!j) {
       return wm.abrir({ id: 'pasta', titulo: 'Trabalhos', classe: 'pasta', tema: temaDe(rota.split('/')[0]), rota, origem, largura: innerWidth * 0.88, altura: innerHeight * 0.88,
-        arte: () => $('.pasta-conteudo .peca img', wm.abertas.get('pasta').el),
         montar(corpo, jan) {
           corpo.innerHTML = '<div class="endereco"><button class="botao" data-voltar aria-label="Subir um nível"><i class="i-cima"></i></button><span></span></div><div class="pasta-meio"><nav class="arvore" aria-label="Projetos"></nav><div class="pasta-conteudo" tabindex="-1"></div></div>';
           $('[data-voltar]', corpo).addEventListener('click', () => { const p = jan.rota.split('/'); location.hash = p.length > 1 ? p.slice(0, -1).join('/') : 'todos'; });

@@ -21,7 +21,7 @@ const visor = (() => {
   function abrir(id, origem) {
     if (!pecas.has(id)) return false;
     if (!lista.some((m) => m.id === id)) lista = pecasDe(projetos().find((p) => p.slug === pecas.get(id).slug) || { media: [pecas.get(id)] });
-    if (!j()) wm.abrir({ id: 'visor', titulo: 'Visualizador', classe: 'visor', rota: `ver/${id}`, origem, largura: innerWidth * 0.94, altura: innerHeight * 0.95, arte: () => $('.palco img, .palco video', j().el), montar, aoFechar: parar, aoMinimizar: () => { ligarAuto(false); $('.palco video', j()?.el)?.pause(); } });
+    if (!j()) wm.abrir({ id: 'visor', titulo: 'Visualizador', classe: 'visor', rota: `ver/${id}`, origem, largura: innerWidth * 0.94, altura: innerHeight * 0.95, montar, aoFechar: parar, aoMinimizar: () => { ligarAuto(false); $('.palco video', j()?.el)?.pause(); } });
     mostrar(id); wm.focar('visor'); return true;
   }
   function parar() { vez++; ligarAuto(false); hls?.destroy(); hls = null; atual = null; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }

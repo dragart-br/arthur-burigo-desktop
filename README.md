@@ -4,7 +4,7 @@ Pacote completo da versão publicada do portfólio, preparado para GitHub Pages.
 
 ## Como o site funciona
 
-O portfólio é um computador antigo. Cada trabalho é uma janela: arrastar deixa rastro no papel de parede, clicar abre o projeto.
+O portfólio é um computador antigo. Cada trabalho é uma janela que dá para arrastar; clicar abre o projeto.
 
 - **Área de trabalho:** vitrine de destaques, pastas dos projetos e janelas soltas com trabalhos.
 - **Pastas:** cada projeto muda as cores das janelas e do papel de parede. "Todos os trabalhos" reúne tudo, com filtro de design e vídeo.
@@ -87,7 +87,7 @@ Edite os arquivos dentro de `dist/`, principalmente:
 - `dist/index.html`: nome, frase de abertura e o texto da janela Sobre mim.
 - `dist/style.css`: visual e temas de cor de cada projeto.
 - `dist/js/base.js`: qual tema e qual frase cada projeto usa.
-- `dist/js/papel.js`: paletas do papel de parede e rastro das janelas.
+- `dist/js/papel.js`: paletas do papel de parede.
 
 Ao adicionar imagens ou vídeos, rode `npm run previews` (precisa do [ffmpeg](https://ffmpeg.org/)) para gerar miniaturas e trechos em loop. Sem isso o site continua funcionando, só que carrega os arquivos originais.
 

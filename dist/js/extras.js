@@ -2,7 +2,7 @@
 // Campo minado: cada casa aberta revela um pedaço de um trabalho.
 function abrirCampoMinado(origem) {
   const N = 9, MINAS = 10;
-  wm.abrir({ id: 'campo-minado', titulo: 'Campo minado', classe: 'minado', tema: 'azul', rota: 'campo-minado', origem, largura: 460, altura: 640, arte: () => $('.minado-arte img', wm.abertas.get('campo-minado').el),
+  wm.abrir({ id: 'campo-minado', titulo: 'Campo minado', classe: 'minado', tema: 'azul', rota: 'campo-minado', origem, largura: 460, altura: 640,
     montar(corpo) {
       let campo, abertas, fim, bandeira = false, t0, relogio, peca, ultima;
       const rosto = { ok: '<path d="M9 11h3v3H9zM18 11h3v3h-3zM9 19h2v2h8v-2h2v-2h-2v2h-8v-2H9z"/>', perdeu: '<path d="M8 10h2v2H8zM12 10h2v2h-2zM10 12h2v2h-2zM8 14h2v2H8zM12 14h2v2h-2zM17 10h2v2h-2zM21 10h2v2h-2zM19 12h2v2h-2zM17 14h2v2h-2zM21 14h2v2h-2zM11 19h8v2h-8zM9 21h2v2H9zM19 21h2v2h-2z"/>', ganhou: '<path d="M6 10h18v2h-2v3h-5v-3h-4v3H8v-3H6zM9 18h2v2h8v-2h2v3h-2v2h-8v-2H9z"/>' };
@@ -46,6 +46,23 @@ function abrirCampoMinado(origem) {
     } });
 }
 
+// Desenha uma janela falsa: moldura, barra de título e a arte.
+function desenharJanela(ctx, { x, y, w, h, barra = 32, cor, borda, papel: folha, titulo, arte }) {
+  x = Math.round(x); y = Math.round(y);
+  ctx.fillStyle = borda; ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = folha; ctx.fillRect(x + 2, y + 2, w - 4, h - 4);
+  ctx.fillStyle = cor; ctx.fillRect(x + 2, y + 2, w - 4, barra - 2);
+  if (titulo && w > 90) {
+    ctx.fillStyle = '#fff'; ctx.font = '13px Mono, monospace'; ctx.textBaseline = 'middle';
+    ctx.fillText(titulo.slice(0, Math.floor((w - 40) / 8)), x + 12, y + barra / 2 + 1);
+  }
+  if (arte && (arte.naturalWidth || arte.videoWidth)) {
+    const aw = arte.naturalWidth || arte.videoWidth, ah = arte.naturalHeight || arte.videoHeight;
+    const dw = w - 4, dh = h - barra - 2, e = Math.max(dw / aw, dh / ah), sw = dw / e, sh = dh / e;
+    ctx.drawImage(arte, (aw - sw) / 2, (ah - sh) / 2, sw, sh, x + 2, y + barra, dw, dh);
+  }
+}
+
 // nao-clique.exe: os trabalhos quicam pela tela como as cartas da Paciência.
 async function naoClique(origem) {
   if (reduzido.matches) { location.hash = 'todos'; return; }
@@ -63,7 +80,7 @@ async function naoClique(origem) {
   const t0 = performance.now(); let antes = t0;
   await new Promise((fim) => { (function quadro(t) {
     const n = Math.min(3, Math.round((t - antes) / 16.7)); if (n) antes = t;
-    for (let k = 0; k < n; k++) for (const a of fila) { if (t - t0 < a.t || a.fora) continue; a.vy += 0.55; a.x += a.vx; a.y += a.vy; if (a.y + a.h > H) { a.y = H - a.h; a.vy *= -0.8; } a.fora = a.x > W + 20 || a.x + a.w < -20; rastro.janela(c, a); }
+    for (let k = 0; k < n; k++) for (const a of fila) { if (t - t0 < a.t || a.fora) continue; a.vy += 0.55; a.x += a.vx; a.y += a.vy; if (a.y + a.h > H) { a.y = H - a.h; a.vy *= -0.8; } a.fora = a.x > W + 20 || a.x + a.w < -20; desenharJanela(c, a); }
     if (parar || fila.every((a) => a.fora) || t - t0 > 14000) fim(); else requestAnimationFrame(quadro);
   })(t0); });
   removeEventListener('keydown', tecla);
@@ -72,32 +89,4 @@ async function naoClique(origem) {
     corpo.innerHTML = `<div class="aviso-texto"><svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffd83d" stroke="#5c0a12" stroke-width="2" d="M14 3h4v4h2v4h2v4h2v4h2v4h2v5H4v-5h2v-4h2v-4h2v-4h2V7h2z"/><path fill="#5c0a12" d="M14 12h4v8h-4zM14 22h4v3h-4z"/></svg><p><b>Eu avisei.</b><br>São ${pecas.size} peças aqui dentro.</p></div><div class="aviso-botoes"><a class="botao principal" href="#todos">Ver com calma</a><button class="botao">De novo</button></div>`;
     $('a', corpo).addEventListener('click', () => wm.fechar('aviso')); $('button', corpo).addEventListener('click', () => { wm.fechar('aviso'); naoClique(); });
   } });
-}
-
-// Retrato em dither: o ponteiro abre uma lente de pixels que mostra a foto real.
-function retrato(tela, src) {
-  const foto = new Image(); foto.src = src;
-  foto.onload = () => {
-    const L = 360, A = 450, P = 3, c = tela.getContext('2d'); tela.width = L; tela.height = A;
-    const esc_ = L / foto.width, topo = foto.height * esc_ * 0.17, real = document.createElement('canvas'), dit = document.createElement('canvas'); real.width = dit.width = L; real.height = dit.height = A;
-    real.getContext('2d').drawImage(foto, 0, -topo, L, foto.height * esc_);
-    try {
-      const w = L / P, h = A / P, p = document.createElement('canvas'), pc = p.getContext('2d'); p.width = w; p.height = h; pc.drawImage(real, 0, 0, w, h);
-      const d = pc.getImageData(0, 0, w, h), B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], tons = [[8, 24, 92], [22, 66, 197], [122, 164, 247], [255, 255, 255]];
-      for (let i = 0; i < w * h; i++) { const k = i * 4, l = Math.pow((d.data[k] * 0.45 + d.data[k + 1] * 0.4 + d.data[k + 2] * 0.15) / 255, 0.62) * 1.25, t = tons[limite(Math.floor(l * 3 + (B[((i / w | 0) & 3) * 4 + (i % w & 3)] + 0.5) / 16), 0, 3)]; d.data.set(t, k); }
-      pc.putImageData(d, 0, 0); const dc = dit.getContext('2d'); dc.imageSmoothingEnabled = false; dc.drawImage(p, 0, 0, L, A);
-    } catch { c.drawImage(real, 0, 0); return; }
-    let alvo = null, x = L * 0.5, y = A * 0.3, raio = 0; const lado = 15;
-    const desenhar = (t) => {
-      const px = alvo ? alvo.x : L * (0.5 + 0.2 * Math.sin(t / 2100)), py = alvo ? alvo.y : A * (0.36 + 0.16 * Math.cos(t / 1700));
-      x += (px - x) * 0.18; y += (py - y) * 0.18; raio += ((alvo ? 135 : 84) - raio) * 0.12;
-      c.drawImage(dit, 0, 0);
-      for (let by = 0; by < A; by += lado) for (let bx = 0; bx < L; bx += lado) { const d = Math.hypot(bx + lado / 2 - x, by + lado / 2 - y) + ((bx * 7 + by * 13) % 5) * 5; if (d < raio) c.drawImage(real, bx, by, lado, lado, bx, by, lado, lado); }
-    };
-    const pai = tela.parentElement;
-    pai.addEventListener('pointermove', (e) => { const r = tela.getBoundingClientRect(); alvo = { x: (e.clientX - r.left) / r.width * L, y: (e.clientY - r.top) / r.height * A }; });
-    pai.addEventListener('pointerleave', () => { alvo = null; });
-    (function ciclo(t) { if (!tela.isConnected) return; if (!document.hidden) desenhar(t); if (!reduzido.matches) requestAnimationFrame(ciclo); })(performance.now());
-    tela.real = real;
-  };
 }

@@ -1,7 +1,7 @@
 'use strict';
 // Início e rotas. Cada janela tem um endereço: #todos, #aaa-jesse-owens/dezembeer, #ver/<id>…
 function sobreMim(origem) {
-  wm.abrir({ id: 'sobre-mim', titulo: 'Sobre mim', classe: 'sobre-janela', rota: 'sobre-mim', origem, largura: 980, altura: 720, arte: () => $('.sobre-foto img'), montar(corpo) { corpo.append($('#sobre-mim').content.cloneNode(true)); } });
+  wm.abrir({ id: 'sobre-mim', titulo: 'Sobre mim', classe: 'sobre-janela', rota: 'sobre-mim', origem, largura: 980, altura: 720, montar(corpo) { corpo.append($('#sobre-mim').content.cloneNode(true)); } });
 }
 let rotaAnterior = '';
 function navegar() {
@@ -36,7 +36,7 @@ document.addEventListener('click', (e) => { // clicar de novo no endereço atual
     await Promise.race([prontas, new Promise((r) => setTimeout(r, 4000))]); andou();
     await espera(450); andou(); await espera(260);
     const direto = decodeURIComponent(location.hash.slice(1)).split('/')[0]; if (direto && !['area', 'nao-clique'].includes(direto)) navegar();
-    await Promise.all([dissolver(Object.assign(tela, { textContent: '' })), espera(380).then(area.chegada)]);
+    await dissolver(Object.assign(tela, { textContent: '' }));
   } catch (erro) {
     console.error(erro); tela.innerHTML = '<p>Não foi possível abrir o portfólio.</p><button class="botao" onclick="location.reload()">Tentar de novo</button>';
   }

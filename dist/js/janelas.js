@@ -1,5 +1,5 @@
 'use strict';
-// Gerenciador de janelas: abrir, focar, arrastar (com rastro), redimensionar, minimizar.
+// Gerenciador de janelas: abrir, focar, arrastar, redimensionar, minimizar.
 const wm = (() => {
   const abertas = new Map();
   let topo = 100, ativa = null, cascata = 0;
@@ -114,29 +114,21 @@ const wm = (() => {
     ambiente(); barra();
   }
 
-  function dadosCarimbo(j) {
-    const s = getComputedStyle(j.el), v = (n) => s.getPropertyValue(n).trim();
-    return { cor: v('--accent'), borda: v('--borda'), papel: v('--paper'), titulo: j.titulo, barra: $('.titulo', j.el).offsetHeight, arte: j.arte?.() };
-  }
   function arrastavel(j, alvo) {
     let p = null;
     alvo.addEventListener('pointerdown', (e) => {
       if (e.button || e.target.closest('button, a:not(.arte), input') || celular.matches || j.el.classList.contains('max')) return;
       const r = j.el.getBoundingClientRect();
-      p = { dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY, r, ux: r.left, uy: r.top, andou: false, c: null };
+      p = { dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY, r, andou: false };
       alvo.setPointerCapture(e.pointerId);
     });
     alvo.addEventListener('pointermove', (e) => {
       if (!p) return;
       if (!p.andou) {
         if (Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 5) return;
-        p.andou = true; p.c = dadosCarimbo(j); j.el.classList.add('arrastando'); wm.aoArrastar?.();
+        p.andou = true; j.el.classList.add('arrastando');
       }
       const x = limite(e.clientX - p.dx, 60 - p.r.width, innerWidth - 60), y = limite(e.clientY - p.dy, 0, innerHeight - alturaBarra() - 34);
-      // Preenche o caminho entre dois eventos para o rastro não falhar em movimentos rápidos.
-      const dist = Math.hypot(x - p.ux, y - p.uy), n = Math.min(14, Math.floor(dist / 13));
-      for (let i = 0; i < n; i++) rastro.carimbar({ ...p.c, x: p.ux + (x - p.ux) * i / n, y: p.uy + (y - p.uy) * i / n, w: p.r.width, h: p.r.height });
-      if (n) { p.ux = x; p.uy = y; }
       posicionar(j, x, y);
     });
     const soltar = () => { if (p?.andou) { j.el.classList.remove('arrastando'); j.arrastou = performance.now(); } p = null; };
@@ -160,5 +152,5 @@ const wm = (() => {
       posicionar(j, limite(j.x, 8, Math.max(8, innerWidth - 200)), limite(j.y, 8, Math.max(8, innerHeight - 160)), Math.min(j.w, innerWidth - 16), Math.min(j.h, innerHeight - alturaBarra() - 16));
     }
   });
-  return { abertas, moldura, registrar, abrir, focar, fechar, posicionar, titulo, esconderProgramas, dadosCarimbo, ambiente, get ativa() { return ativa; } };
+  return { abertas, moldura, registrar, abrir, focar, fechar, posicionar, titulo, esconderProgramas, ambiente, get ativa() { return ativa; } };
 })();

@@ -45,20 +45,19 @@ const area = (() => {
       tempoVitrine += 1; el.style.setProperty('--passo', `${tempoVitrine / 14 * 100}%`); if (tempoVitrine >= 14) { mostrar(passo + 1); el.style.setProperty('--passo', '0%'); }
     }, 500);
     mostrar(0);
-    wm.registrar(el, { id: 'destaques', titulo: 'Destaques', naBarra: true, daArea: true, arte: () => $('.camada:last-child .tocando, .camada:last-child img', el) });
+    wm.registrar(el, { id: 'destaques', titulo: 'Destaques', naBarra: true, daArea: true });
   }
 
   function soltas() {
     const foto = wm.moldura({ titulo: 'Arthur Búrigo', classe: 'solta foto', controles: false }); foto.dataset.r = 0.8;
-    $('.corpo', foto).innerHTML = '<a class="arte" href="#sobre-mim" draggable="false" aria-label="Sobre mim" style="--r:.8"><canvas></canvas></a>'; raiz.append(foto);
-    retrato($('canvas', foto), 'media/portrait.webp');
-    wm.registrar(foto, { id: 'solta-foto', titulo: 'Arthur Búrigo', daArea: true, pega: '.arte', arte: () => $('img', $('#icones a[href="#sobre-mim"]')) });
+    $('.corpo', foto).innerHTML = '<a class="arte" href="#sobre-mim" draggable="false" aria-label="Sobre mim" style="--r:.8"><img src="media/portrait.webp" width="1280" height="1920" alt="Retrato de Arthur Búrigo" draggable="false"></a>'; raiz.append(foto);
+    wm.registrar(foto, { id: 'solta-foto', titulo: 'Arthur Búrigo', daArea: true, pega: '.arte' });
     for (const id of conteudo.desktop?.popups || []) {
       const m = pecas.get(id); if (!m) continue;
       const nome = m.pasta.split(' / ').slice(0, 2).at(-1), el = wm.moldura({ titulo: nome, tema: temaDe(m.slug), classe: 'solta', controles: false }); el.dataset.r = m.width / m.height;
       $('.corpo', el).innerHTML = `<a class="arte" href="#ver/${esc(id)}" draggable="false" style="--r:${m.width / m.height}" aria-label="Ver ${esc(m.name)}, ${esc(m.pasta)}">${img(m)}${loop(m)}</a>`; raiz.append(el); ligarLoops(el);
       $('.arte', el).addEventListener('click', () => { visor.lista = pecasDe(projetos().find((p) => p.slug === m.slug)); });
-      wm.registrar(el, { id: `solta-${id}`, titulo: nome, daArea: true, pega: '.arte', arte: () => $('.tocando', el) || $('img', el) });
+      wm.registrar(el, { id: `solta-${id}`, titulo: nome, daArea: true, pega: '.arte' });
     }
     $$('.janela', raiz).forEach((el, i) => el.style.setProperty('--i', i));
   }
@@ -80,22 +79,6 @@ const area = (() => {
       wm.posicionar(j, x0 + sobra * (fx > 0.4 ? 0.9 : 0.25) + fx * esc_, Math.min(fy * H, H - h - 10), w);
     }
   }
-  // Duas janelas chegam arrastando e já deixam rastro: a tela explica o gesto sozinha.
-  async function chegada() {
-    if (celular.matches) return;
-    const js = [...wm.abertas.values()].filter((j) => j.id.startsWith('solta-')), H = innerHeight;
-    const vindas = [[js[4], -0.34, 0.62, -0.5], [js[3], -0.9, 0.05, 0.35]].filter(([j]) => j);
-    await Promise.all(vindas.map(([j, ox, oy, arco]) => new Promise((fim) => {
-      const x = j.x, y = j.y, w = j.el.offsetWidth, h = j.el.offsetHeight, d = wm.dadosCarimbo(j), n = 26, t0 = performance.now(); let feito = -1;
-      const ponto = (p) => { const s = 1 - (1 - p) ** 2; return [x + ox * w * 1.5 * (1 - s), y + oy * H * 0.42 * (1 - s) + Math.sin(s * Math.PI) * arco * 120]; };
-      (function quadro(t) {
-        const p = reduzido.matches ? 1 : limite((t - t0) / 950, 0, 1), ate = Math.floor(p * n);
-        while (feito < ate) { feito++; const [a, b] = ponto(feito / n); if (feito < n) rastro.carimbar({ ...d, x: a, y: b, w, h }); }
-        const [a, b] = ponto(p); wm.posicionar(j, a, b); if (p < 1) requestAnimationFrame(quadro); else fim();
-      })(t0);
-    })));
-  }
-
   // Menu Iniciar
   const menu = $('#menu-iniciar'), botao = $('#iniciar');
   function montarMenu() {
@@ -108,8 +91,7 @@ const area = (() => {
     const l = $$('a,button', menu), i = l.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); l[(i + d + l.length) % l.length].focus(); }
   });
   const faz = {
-    organizar() { wm.esconderProgramas(); rastro.limpar(); arrumar(); for (const j of wm.abertas.values()) if (j.daArea) j.el.hidden = false; scrollTo({ top: 0 }); history.replaceState(null, '', '#area'); wm.ambiente(); },
-    limpar() { rastro.limpar(); },
+    organizar() { wm.esconderProgramas(); arrumar(); for (const j of wm.abertas.values()) if (j.daArea) j.el.hidden = false; scrollTo({ top: 0 }); history.replaceState(null, '', '#area'); wm.ambiente(); },
     fundo() { const n = papel.nomes, a = wm.fundo || document.body.dataset.tema; wm.fundo = n[(n.indexOf(a) + 1) % n.length]; wm.ambiente(); },
     minado() { location.hash = 'campo-minado'; },
     async desligar() {
@@ -117,7 +99,7 @@ const area = (() => {
       d.addEventListener('click', () => { d.replaceChildren(); dissolver(d); faz.organizar(); }, { once: true });
     },
   };
-  const ctx = document.createElement('div'); ctx.className = 'menu-direito'; ctx.hidden = true; ctx.innerHTML = '<button data-faz="organizar">Organizar janelas</button><button data-faz="limpar">Limpar rastro</button><button data-faz="fundo">Trocar papel de parede</button><button data-faz="minado">Campo minado</button>'; document.body.append(ctx);
+  const ctx = document.createElement('div'); ctx.className = 'menu-direito'; ctx.hidden = true; ctx.innerHTML = '<button data-faz="organizar">Organizar janelas</button><button data-faz="fundo">Trocar papel de parede</button><button data-faz="minado">Campo minado</button>'; document.body.append(ctx);
   raiz.addEventListener('contextmenu', (e) => { if (e.target.closest('.janela, a') || celular.matches) return; e.preventDefault(); ctx.hidden = false; ctx.style.left = `${Math.min(e.clientX, innerWidth - 240)}px`; ctx.style.top = `${Math.min(e.clientY, innerHeight - 220)}px`; $('button', ctx).focus(); });
   ctx.addEventListener('keydown', (e) => { if (e.key === 'Escape') { ctx.hidden = true; e.preventDefault(); } });
   document.addEventListener('click', (e) => { const f = e.target.closest('[data-faz]')?.dataset.faz; if (f) faz[f](); });
@@ -128,5 +110,5 @@ const area = (() => {
 
   let largura = innerWidth, altura = innerHeight;
   addEventListener('resize', () => { if (Math.abs(innerWidth - largura) < 2 && Math.abs(innerHeight - altura) < 2) return; largura = innerWidth; altura = innerHeight; clearTimeout(arrumar.t); arrumar.t = setTimeout(arrumar, 120); });
-  return { montar() { icones(); vitrine(); soltas(); montarMenu(); arrumar(); }, chegada };
+  return { montar() { icones(); vitrine(); soltas(); montarMenu(); arrumar(); } };
 })();
