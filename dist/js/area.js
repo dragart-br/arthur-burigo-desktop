@@ -24,8 +24,16 @@ const area = (() => {
     const itens = conteudo.tabs.find((t) => t.slug === 'destaques')?.highlights || []; if (!itens.length) return;
     const el = wm.moldura({ titulo: 'Destaques', classe: 'vitrine', controles: false }); raiz.append(el);
     $('[data-acao="fechar"]', el).outerHTML = '<button data-acao="min" aria-label="Minimizar"><i class="i-min"></i></button>';
-    $('.corpo', el).innerHTML = `<a class="vitrine-arte" draggable="false"></a><div class="vitrine-pe"><div class="vitrine-texto"><h2></h2><p></p></div><a class="botao principal">Abrir projeto</a></div><div class="passos">${itens.map((h, i) => `<button data-p="${i}" aria-label="Ver ${esc(h.name)}"><i></i><span>${esc(h.name)}</span></button>`).join('')}</div>`;
+    $('.corpo', el).innerHTML = `<div class="vitrine-palco"><a class="vitrine-arte" draggable="false"></a></div><div class="vitrine-pe"><div class="vitrine-texto"><h2></h2><p></p></div><a class="botao principal">Abrir projeto</a></div><div class="passos">${itens.map((h, i) => `<button data-p="${i}" aria-label="Ver ${esc(h.name)}"><i></i><span>${esc(h.name)}</span></button>`).join('')}</div>`;
     const arte = $('.vitrine-arte', el);
+    // Destaque com site ao vivo: carrega um passo antes, para já estar pronto, e fica guardado entre as voltas.
+    const vivos = new Map();
+    const aoVivo = (h) => {
+      if (!h.embed || vivos.has(h)) return;
+      const f = document.createElement('iframe'); f.className = 'vitrine-viva'; f.title = `Prévia ao vivo: ${h.name}`; f.dataset.origem = new URL(h.embed, location.href).origin;
+      f.allow = 'accelerometer; autoplay; fullscreen; gyroscope'; f.addEventListener('load', () => setTimeout(() => f.classList.add('viva'), 80));
+      f.src = h.embed; vivos.set(h, f); $('.vitrine-palco', el).append(f);
+    };
     const mostrar = (n) => {
       passo = (n + itens.length) % itens.length; const h = itens[passo], tema = temaDe(h.target.split('/')[0]);
       const m = [...pecas.values()].find((x) => h.image && (x.src === h.image || x.poster === h.image));
@@ -34,6 +42,7 @@ const area = (() => {
       if (m) $('img', nova).src = original(m);
       arte.append(nova); if ($('.carro', nova)) carro($('.carro', nova)); ligarLoops(nova);
       if (antes) { if (reduzido.matches) antes.remove(); else { nova.classList.add('entra'); setTimeout(() => antes.remove(), 520); } }
+      aoVivo(h); aoVivo(itens[(passo + 1) % itens.length]); vivos.forEach((f, k) => f.classList.toggle('atual', k === h));
       arte.href = `#${h.target}`; arte.setAttribute('aria-label', `Abrir ${h.name}`); el.dataset.tema = tema;
       $('h2', el).textContent = h.name; $('.vitrine-texto p', el).textContent = h.description; $('.vitrine-pe .botao', el).href = `#${h.target}`;
       $$('.passos button', el).forEach((b, i) => { b.toggleAttribute('aria-current', i === passo); b.classList.toggle('feito', i < passo); }); tempoVitrine = 0;
@@ -42,7 +51,8 @@ const area = (() => {
     el.addEventListener('pointerenter', () => { el.dataset.sobre = 1; }); el.addEventListener('pointerleave', () => { delete el.dataset.sobre; });
     setInterval(() => { // avança em blocos, como a barra de progresso antiga
       if (reduzido.matches || pausada || document.hidden || el.hidden || el.dataset.sobre || el.contains(document.activeElement) || document.documentElement.classList.contains('com-programa')) return;
-      tempoVitrine += 1; el.style.setProperty('--passo', `${tempoVitrine / 14 * 100}%`); if (tempoVitrine >= 14) { mostrar(passo + 1); el.style.setProperty('--passo', '0%'); }
+      const dura = itens[passo].embed ? 30 : 14; // em meios segundos
+      tempoVitrine += 1; el.style.setProperty('--passo', `${tempoVitrine / dura * 100}%`); if (tempoVitrine >= dura) { mostrar(passo + 1); el.style.setProperty('--passo', '0%'); }
     }, 500);
     mostrar(0);
     wm.registrar(el, { id: 'destaques', titulo: 'Destaques', naBarra: true, daArea: true });

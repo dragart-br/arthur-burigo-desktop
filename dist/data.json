@@ -45,7 +45,8 @@
           "description": "Programação com IA e desenvolvimento de experiências online.",
           "target": "vibecode",
           "image": null,
-          "label": "Experiência digital"
+          "label": "Experiência digital",
+          "embed": "https://dmc-delorean-1985.melanciaraivosa.chatgpt.site/"
         },
         {
           "name": "NAAPI",

@@ -119,8 +119,8 @@ function abrirVibeCode(origem) {
 // Se a página que hospeda o portfólio proibir um site externo, o aviso aparece no lugar da prévia.
 document.addEventListener('securitypolicyviolation', (e) => {
   if (!/^(frame|child|default)-src/.test(e.effectiveDirective)) return;
-  $$('.vibe-tela iframe').filter((f) => e.blockedURI.startsWith(f.dataset.origem)).forEach((f) => {
-    f.classList.add('bloqueada'); f.hidden = true; $('.vibe-aviso', f.parentElement).hidden = false;
+  $$('.vibe-tela iframe, .vitrine-viva').filter((f) => e.blockedURI.startsWith(f.dataset.origem)).forEach((f) => {
+    f.classList.add('bloqueada'); f.hidden = true; const aviso = $('.vibe-aviso', f.parentElement); if (aviso) aviso.hidden = false;
   });
 });
 function portaoBinario(corpo) {
